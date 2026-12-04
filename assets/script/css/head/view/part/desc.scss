@@ -1,0 +1,138 @@
+/**
+ * part desc.
+ *
+ * critical home sidebar stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+#take-page{
+    position: fixed;
+    bottom: 2em;
+    right: 2em;
+    background-color: #ff5400;
+    
+    .text, svg{
+        color: var(--light1-color);
+    }
+
+    .text{
+         font-size: .87em;
+    }
+
+    svg{
+        height: 1.45em;
+        width: 1.45em;
+    }
+
+    &:hover{
+        .text{
+            padding-left: .4em;
+            transition: padding-left .2s ease;
+        }
+    }
+}
+
+#navpage{
+
+    .dual {
+        li:nth-child(1) svg{
+            color: var(--notife-infor);
+        }
+
+        li:nth-child(2) svg{
+            color: var(--notife-warns);
+        }
+    }
+
+    .dots {
+
+        .subhead svg{
+            color: var(--prime3-color);
+        }
+
+        .subside {
+
+            li {
+                &:nth-child(1) > .pine{
+                    background-color: var(--notife-doned);
+                }
+                &:nth-child(2) > .pine{
+                    background-color: var(--notife-infor);
+                }
+                &:nth-child(3) > .pine{
+                    background-color: var(--notife-warns);
+                }
+            }
+        }
+    }
+
+    .icov {
+
+        .subhead svg{
+            color: var(--prime4-color);
+        }
+    }
+
+    .cont {
+        .subhead svg{
+            color: var(--prime6-color);
+        }
+    }
+
+    .orga {
+
+        .subhead svg{
+            color: var(--prime2-color);
+        }
+    }
+} 
+
+
+// xs: extra small
+@media only screen and (max-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+    #take-page{
+        display: none;
+    }
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

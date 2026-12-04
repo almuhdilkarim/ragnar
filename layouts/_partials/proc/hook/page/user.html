@@ -1,0 +1,36 @@
+
+
+<!-- USER DATA -->
+{{- $stop_stat := false -}}
+{{- with .Params.author -}}{{- range . -}}
+    
+    <!-- prepare user keys -->
+    {{- $user_data := site.Store.Get ( printf "userdata_%s" . ) -}}
+
+    <!-- provide user data -->
+    {{- if and ( eq $stop_stat false ) ( $user_data ) -}}
+        {{- page.Store.Set "hook_base_data_user" $user_data -}}{{- $stop_stat = true -}} <!-- remove on the future release  -->
+        {{- page.Store.Set "user_user_data" $user_data  }}{{ $stop_stat = true -}}
+    {{- end -}}
+
+   
+{{- end -}}{{- end -}}
+
+
+
+<!-- TEAM DATA -->
+{{- $team_data := slice -}}
+
+{{- with .Params.author -}}{{- range . -}}
+    
+    <!-- prepare user keys -->
+    {{- $user_data := site.Store.Get ( printf "userdata_%s" . ) -}}
+
+    <!-- provide team data -->
+    {{- with $user_data -}}
+        {{- $team_data = $team_data | append . -}}
+    {{- end -}}
+   
+{{- end -}}{{- end -}}
+
+{{- page.Store.Set "user_team_data" $team_data -}}

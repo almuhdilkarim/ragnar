@@ -1,0 +1,118 @@
+.flat {
+    width: 100%;
+
+    .panelis{
+        display: block;
+
+        .title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .action {
+            display: none;
+        }
+        
+        .action, .title{
+            margin-bottom: 2em;
+        }
+
+        .name, .sect {
+            margin-top:0;
+        }
+
+        .name {
+            margin-bottom: .1em;
+        }
+
+        .sect{
+            font-weight: normal;
+        }
+    }
+
+    .module, .sandbox, .tryout {
+        position: fixed;
+        z-index: 0;
+        opacity: 0;
+        top: 0;
+        height: 0;
+    }
+}
+
+
+
+// xs: extra small
+@media only screen and (max-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    .flat {
+
+        .panelis{
+
+            display: flex;
+            align-items: start;
+            justify-content: space-between;
+
+            .title{
+                display: block;
+            }
+
+            .action {
+                display: flex;
+                margin-top: 0;
+                padding: 0em 0 2em 0;
+            }
+
+            .action, .title{
+                margin-bottom: 0em;
+            }
+        }
+    }
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+    .flat {
+
+        .panelis{
+            display: flex;
+            align-items: start;
+            justify-content: space-between;
+
+            .action {
+                padding: 0;
+            }
+        }
+    }
+}
+
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

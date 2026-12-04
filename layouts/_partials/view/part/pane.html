@@ -1,0 +1,123 @@
+
+<!-- 
+ * part panel.
+ *
+ * populate data for current module list.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+<section id="panels">
+    <div class="border-yb wraper flex-y">
+        {{- partial "inline/core/navs/mobi/postnav_list.html" . -}}
+        {{- partial "inline/core/navs/mobi/postnav_time.html" . -}}
+        {{- partial "inline/core/navs/mobi/postnav_mobi.html" . -}}
+    </div>
+</section>
+
+
+{{- define "_partials/inline/core/navs/mobi/postnav_list.html" -}}
+
+    <div id="postnav">
+        <!-- user main data -->
+        {{- $user := .Store.Get "hook_base_data_user" -}}
+        {{- $time := .Lastmod | time.Format "02/03/2006" }}
+        {{ partial "view/part/tutor" . }}
+     </div>
+{{- end -}}
+
+
+<!-- TIMENAV -->
+{{- define "_partials/inline/core/navs/mobi/postnav_time.html" -}}
+<div id="timenav">
+    <div class="flex-y action">
+    
+        {{- if strings.Contains .RelPermalink "/post/" -}}
+            {{- partial "inline/core/navs/post/timenav_post.html" . -}}
+        {{- end -}}
+        
+        {{- if strings.Contains .RelPermalink "/task/" -}}
+            {{- partial "inline/core/navs/post/timenav_task.html" . -}}
+        {{- end -}}
+
+        {{- if strings.Contains .RelPermalink "/work/" -}}
+            {{- partial "inline/core/navs/post/timenav_work.html" . -}}
+        {{- end -}}
+    </div>
+</div>
+{{- end -}}
+
+
+{{- define "_partials/inline/core/navs/post/timenav_post.html" -}}
+
+    {{- $chat := ( dict "uniq" "open-chat" "icon" "message-square" "text" "Forum"  ) -}}
+    {{- partial "core/misc/buto" $chat -}}
+
+    {{- $read := ( dict "uniq" "open-read" "icon" "maximize" "text" ( T "focus" )  ) -}}
+    {{- partial "core/misc/buto" $read -}}
+
+{{- end -}}
+
+
+{{- define "_partials/inline/core/navs/post/timenav_task.html" -}}
+
+    {{- $bodys := "Right Now" -}}
+    {{- $heads := "Not Available" -}}
+    {{- $close := page.Params.close -}}
+    {{- $lease := page.Params.lease -}}
+    
+    {{- $button := ( dict "uniq" "open-time" "icon" "award" "text" "enroll" "lease" $lease "close" $close "link" "" ) -}}
+    {{- partial "core/misc/buto" $button -}}
+
+    {{- $notife := ( dict "uniq" "info-task" "type" "info" "head" $heads "text" $bodys "lease" $lease "close" $close "bool" "out" ) -}}  
+    {{- partial "core/misc/info.html" $notife -}}
+    
+{{- end -}}
+
+
+{{- define "_partials/inline/core/navs/post/timenav_work.html" -}}
+
+    {{- $heads := "Available At" -}}
+    {{- $close := page.Params.close -}}
+    {{- $lease := page.Params.lease -}}
+    {{- $bodys := page.Params.lease | time.Format "January 2, 2006" -}}
+
+    {{- $button := ( dict "uniq" "open-time" "icon" "book-open" "text" "tutorial" "lease" $lease "close" $close "link" "" ) -}}
+    {{- partial "core/misc/buto" $button -}}
+
+  
+    {{- $notife := ( dict "uniq" "info-work" "type" "info" "head" $heads "text" $bodys "lease" $lease "close" $close "bool" "out" ) -}}   
+    {{- partial "core/misc/info.html" $notife -}}
+
+{{- end -}}
+
+
+
+
+<!-- MOBINAV -->
+
+{{- define "_partials/inline/core/navs/mobi/postnav_mobi.html" -}}
+
+
+<div id="mobinav">  
+    <div class="flex-y action">
+        {{- $meet := ( dict "uniq" "mobi-meet" "icon" "activity" "text" "session" "size" "md" ) -}}
+        {{- partial "core/misc/buto" $meet -}}
+
+        {{- $post := ( dict "uniq" "mobi-post" "icon" "archive" "text" "module" "size" "md" ) -}}
+        {{- partial "core/misc/buto" $post -}}
+
+        {{- $work := ( dict "uniq" "mobi-work" "icon" "git-pull-request" "text" "training"  "size" "md" ) -}}
+        {{- partial "core/misc/buto" $work -}}
+
+        {{- $task := ( dict "uniq" "mobi-task" "icon" "upload-cloud" "text" "assignment" "size" "md"  ) -}}
+        {{- partial "core/misc/buto" $task -}}
+    </div>
+</div>
+{{- end -}}

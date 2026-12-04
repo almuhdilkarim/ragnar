@@ -1,0 +1,66 @@
+<!-- 
+ * site structure generator.
+ *
+ * Seed data from git or antoher data provider.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage hook
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ * note : dont used its may not work
+-->
+
+
+
+{{- range site.Sections -}}
+
+    <!-- POST GATHERING  -->
+    {{ $post_keys := printf "post_meet%d" .Params.weight  }}
+    {{ $post_list := slice }}
+    
+    <!-- WORK GATHERING  -->
+    {{ $work_keys := printf "work_meet%d" .Params.weight  }}
+    {{ $work_list := slice }}
+    
+    <!-- TASK GATHERING  -->
+    {{ $task_keys := printf "task_meet%d" .Params.weight  }}
+    {{ $task_list := slice }}
+    
+    
+    <!-- EVAL GATHERING  -->
+    {{ $eval_keys := printf "eval_meet%d" .Params.weight  }}
+    {{ $eval_list := slice }}
+    
+
+    {{ range .RegularPages }}
+
+        {{- if strings.Contains .Path "/post/" -}}
+            {{ $post_list = $post_list | append . }}
+        {{- end -}}
+
+
+        {{- if strings.Contains .Path "/work/" -}}
+            {{ $work_list = $work_list | append . }}
+        {{- end -}}
+
+
+        {{- if strings.Contains .Path "/task/" -}}
+            {{ $task_list = $task_list | append . }}
+        {{- end -}}
+
+        
+        {{- if strings.Contains .Path "/eval/" -}}
+            {{ $eval_list = $eval_list | append . }}
+        {{- end -}}
+
+    {{ end }}
+
+    {{- site.Store.Set $post_keys $post_list -}}
+    {{- site.Store.Set $work_keys $work_list -}}
+    {{- site.Store.Set $task_keys $task_list -}}
+    {{- site.Store.Set $eval_keys $eval_list -}}
+
+{{ end }}
+
+

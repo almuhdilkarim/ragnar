@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+    <head>{{- partial "proc/head/load.html" . -}}</head>
+    <body class="layouter"  data-kind="{{ .Store.Get `post_type` }}">
+        {{- partialCached "base/navs/mini.html" . -}}
+        {{- block "contents" . }}{{- end -}}
+        {{- partialCached "base/foot/mini.html" . -}}
+        {{- partial "proc/pack/load.html" . -}}
+    </body>
+</html>

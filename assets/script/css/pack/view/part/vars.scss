@@ -1,0 +1,79 @@
+/**
+ * core vars.
+ *
+ * deffers themes variable of stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+:root {
+
+
+    --visits-color: #7b69ff;  
+    --avisit-color: #448DEA;
+    
+  
+    // colors variable
+    --orang1-color: #FFA700;
+    --velve1-color: #ff4545;
+    --blues1-color: #9ea0ff;
+    --blues2-color: #7b69ff;
+    --green1-color: #2cdf13;
+    --grene1-color: #EAFF00;
+
+}
+
+
+.color-blue, .icon-blue svg {
+    color: var(--prime1-color);
+} 
+
+.color-green, .icon-green svg{
+    color: var(--green1-color);
+} 
+
+.color-orange, .icon-orange svg{
+    color: var(--orang1-color);
+} 
+
+.color-velve, .icon-velve svg{
+    color: var(--velve1-color);
+} 
+
+.color-white, .icon-white svg{
+    color: var(--light1-color);
+} 
+
+.color-grey, .icon-grey svg{
+    color: var(--darks1-color);
+} 
+
+.background-blue {
+    color: var(--prime1-color);
+} 
+
+.background-green {
+    color: var(--green1-color);
+} 
+
+.background-orange {
+    color: var(--orang1-color);
+} 
+
+.background-velve {
+    color: var(--velve1-color);
+} 
+
+.background-white {
+    color: var(--light1-color);
+} 
+
+.background-grey {
+    color: var(--darks1-color);
+} 

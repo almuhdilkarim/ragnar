@@ -1,0 +1,97 @@
+<!-- 
+ * part note.
+ *
+ * render text information.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ *
+ *
+ * -- PARAMETER DESCRIPTION:
+ * @params uniq   : string, create custom id for component
+ * @params head   : string, render head info card
+ * @params text   : string, render meesage info card
+ * @params icon   : string, render icon for info card
+ * @params view   : string, display mode button or plan, default is button 
+ * @params lease  : date,   button time begin to  visible
+ * @params close  : date,   button time will end visible
+ *
+ * 
+ * show info example complete parameter:
+ *  `$uniq  := 'info-meet'`
+ *  `$head  := 'Atention'`
+ *  `$text  := 'Meeting'`
+ *  `$icon  := 'message-square'`
+ *  `$type  := 'warning'`
+ *  `$lease := '10-02-2027'`
+ *  `$close := '10-03-2027'`
+ *  `partial "core/misc/info" ( dict "uniq" $uniq "head" $head "text" $text "icon" $icon "type" $type "lease" $lease "close" $close )`
+ *
+ * 
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{- if .text -}}
+
+    {{- $uniqe := "" -}}
+    {{- $label := "" -}}
+    {{- $texts := "" -}}
+    {{- $lease := "" -}}
+    {{- $close := "" -}}
+    {{- $links := "" -}}
+    {{- $timer := "" -}}
+    {{- $types := "info" -}}
+    {{- $icons := "alert-circle" -}}
+
+
+    {{- with .uniq -}}{{- $uniqe = . -}}{{- end -}} 
+    {{- with .icon -}}{{- $icons = . -}}{{- end -}} 
+    {{- with .link -}}{{- $links = . -}}{{- end -}} 
+    {{- with .head -}}{{- $label = . -}}{{- end -}} 
+    {{- with .text -}}{{- $texts = . -}}{{- end -}} 
+    {{- with .type -}}{{- $types = . -}}{{- end -}} 
+
+
+    {{- if eq $types "warning" -}} 
+        {{- $icons = "alert-triangle" -}}
+    {{- end -}}
+    
+    
+    {{- if eq $types "error" -}}
+        {{- $icons = "x-ocatagon" -}}
+    {{- end -}} 
+
+
+    {{- if eq $types "normal" -}}
+        {{- $icons = "alert-octagon" -}}
+    {{- end -}} 
+ 
+
+    {{- with .lease -}} 
+        {{- $lease = ( time.AsTime . ).Unix -}}
+        {{- $timer = "timestamp" -}} 
+    {{- end -}} 
+    
+
+    {{- with .close -}} 
+        {{- $close = ( time.AsTime . ).Unix -}} 
+        {{- $timer = "timestamp" -}}
+    {{- end -}} 
+
+
+    <div id="{{- $uniqe -}}" class="core misc info {{ $timer }} {{ $types -}}" {{- with $lease }} data-lease="{{- . -}}"{{- end -}}{{- with $close }} data-close="{{- . -}} "{{- end -}}>
+        {{- with $icons -}}
+            {{- partial "auxe/icon" ( dict "type" . "size" "md" "view" "icon" ) -}}
+        {{- end -}}
+        <div class="meta">
+            {{- with $label -}}
+                <p class="head text xs capital gray">{{- . -}}</p>
+            {{- end -}}
+            <p class="body text sm capital">{{- $texts -}}</p>
+        </div>
+    </div>
+
+{{- end -}}

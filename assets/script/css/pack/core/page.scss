@@ -1,0 +1,25 @@
+//  timming page progress
+body[open-time="open"] {
+
+    #summary{
+        opacity: 0;
+        z-index: -1;
+        position: fixed;
+        transition: opacity 0s ease;
+    }
+
+
+    #release{
+        opacity: 1;
+        z-index: 1;
+        position: relative;
+        transition: opacity 1s ease;
+    }
+}
+
+
+#summary, #release {
+    .subhead svg {
+        color: var(--prime1-color);
+    }
+}

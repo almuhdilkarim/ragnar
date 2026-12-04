@@ -1,0 +1,17 @@
+<!-- 
+ * diagram and graphic.
+ *
+ * render digram and graphic base using mermaid library.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage markup
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+<pre class="mermaid">
+  {{ .Inner | htmlEscape | safeHTML }}
+</pre>
+
+{{ page.Store.Set "block_mermaid" true }}

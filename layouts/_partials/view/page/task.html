@@ -1,0 +1,82 @@
+
+<!-- 
+ * page task.
+ *
+ * render model for task post type.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{ $lease := ( time.AsTime .Params.lease ).Unix }}
+{{ $close := ( time.AsTime .Params.close ).Unix }}
+
+
+<article id="papers">
+    <h1 class="article-title">{{ .Title }}</h1>
+    
+    {{- if or ( $lease ) ( $close ) -}}
+        <div id="summary" class="page task">
+            {{- partial "inline/view/item/task.html" . -}}
+        </div>
+        <div id="release" class="page task timestamp" {{ with $lease -}} data-lease="{{ . }}" {{- end }} {{ with $close -}} data-close="{{ . }}" {{- end -}}>
+            {{- partial "core/part/rees.html" -}}
+        </div>
+    {{- else -}}
+
+        <div id="consent" class="page task">
+            {{- partial "core/part/page.html" . -}}
+        </div>
+
+    {{- end -}}
+</article>
+
+
+
+<!-- assigne desc -->
+{{- define "_partials/inline/view/item/task.html" -}}
+
+
+    {{- $pass := slice -}}
+    {{- $pass = $pass | append ( dict "head" "passing grade"  "text" .Params.grade  ) -}}
+    {{- $pass = $pass | append ( dict "head" "assesment type" "text" ( cond ( eq .Params.group true ) "Group" "private" ) ) -}}
+
+
+    <!-- description  -->
+    <section id="describ" class="sector">
+        <div class="subhead">
+            {{- partial "core/misc/pile" ( dict "icon" "tablet" "label" "overview"  ) -}}
+        </div>
+        <div class="subside">
+            {{- partial "core/part/desc" . -}}
+            {{- partial "core/card/hexo" $pass -}}
+        </div>
+    </section>
+
+
+    <!-- scheduler  -->
+    <section id="events" class="sector">
+        <div class="subhead">
+            {{- partial "core/misc/pile" ( dict "icon" "calendar" "label" "calendar"  ) -}}
+        </div>
+        <div class="subside">
+            {{ partial "core/even/mini" . }}
+        </div>
+    </section>
+
+    
+    <!-- scheduler  -->
+    <section id="instruc" class="sector">
+        <div class="subhead">
+            {{- partial "core/misc/pile" ( dict "icon" "tag" "label" "Instructions"  ) -}}
+        </div>
+        <div class="subside">
+            {{ partial "core/part/suma" . }}
+        </div>
+    </section>
+
+{{- end -}}

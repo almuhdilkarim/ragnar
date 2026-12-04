@@ -1,0 +1,101 @@
+<!-- 
+ * core user body.
+ *
+ * render organization card profile from current page.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage core_component
+ * 
+ * 
+ * -- PARAMETER DESCRIPTION:
+ * @params name   : string, current agency name
+ * @params pict   : string, avatar picture link
+ * @params role   : string, current user role, example organo, compiler, etc.
+ * @params link   : string, link for user profile page 
+ *
+ *
+ * -- EXAMPLE OF USE
+ *
+ *
+ * show agency picture only example parameter:
+ *  `$avatar := '/image/logo.png'`
+ *  `partial "core/user/body" (dict "pict" $avatar )`
+ *
+ * 
+ * show agency picture and name example paramter:
+ *
+ *  `$avatar := '/image/logo.png'`
+ *  `$agency := .Page.Params.agency `
+ *  `partial "core/user/body" (dict "pict" $avatar "name" $agency )`
+ *
+ * 
+ * complete agency information example parameter:
+ *
+ *  `$avatar := '/image/logo.png'`
+ *  `$agency := .Page.Params.agency`
+ *  `$rolers := 'publisher'`
+ *  `partial "core/user/body" (dict "pict" $avatar "name" $agency "role" $rolers )`
+ *
+ *
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+<!-- CORE AGENCY DATA -->
+{{- $avatar := "image/logo.png" -}}
+{{- $labels := ( T "agency" ) -}}
+{{- $agency := "rozard" -}}
+{{- $profil := "#rozard" -}}
+
+
+<!-- SITE AGENCY DATA -->
+{{- with .Site.Params.agency -}}
+    {{- with .name -}}{{- $agency = . -}}{{- end -}}
+    {{- with .pict -}}{{- $avatar = . -}}{{- end -}}
+    {{- with .role -}}{{- $labels = . -}}{{- end -}}
+    {{- with .link -}}{{- $profil = . -}}{{- end -}}
+{{- end -}}
+
+
+<!-- PAGE AGENCY DATA -->
+{{- with index ( page.Params.agency ) 0 -}}
+    {{- $agency = . -}}
+    {{- $profil = printf "#%s" $agency -}}
+{{- end -}}
+
+
+<!-- REPO AGENCY DATA -->
+{{- with and ( reflect.IsMap ( site.Store.Get "user_agen_data" ) ) ( site.Store.Get "user_agen_data" ) -}}
+    {{- with .name -}}{{- $agency = . -}}{{- end -}}
+    {{- with .type -}}{{- $labels = . -}}{{- end -}}
+    {{- with .html_url -}}{{- $profil = . -}}{{- end -}}
+    {{- with .avatar_url -}}{{- $avatar = . -}}{{- end -}}
+{{- end -}}
+
+
+<!-- TAKE AGENCY DATA -->
+{{- if reflect.IsMap . -}}
+    {{- with .name -}}{{- $agency = . -}}{{- end -}}
+    {{- with .pict -}}{{- $avatar = . -}}{{- end -}}
+    {{- with .role -}}{{- $labels = . -}}{{- end -}}
+    {{- with .link -}}{{- $profil = . -}}{{- end -}}
+{{- end -}}
+
+
+
+<a href="{{ $profil }}" class="core user agen" aria-label="visit {{ $agency }} profile page">
+    <div class="flex-y">
+        <div class="pict">
+            {{- partial "core/kind/figure" ( dict "data" $avatar "view" "1/1" "mode" "critical" ) -}}
+        </div>
+        <div class="meta">
+            {{- with $labels -}}
+                <div class="role text gray capital xs">{{ . }}</div>
+            {{- end -}}
+            <div class="name text sm bold nowrap capital">{{- $agency -}}</div>
+        </div>
+    </div>
+</a>

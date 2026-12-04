@@ -1,0 +1,81 @@
+/**
+ * core head.
+ *
+ * critical header styles library.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+header{
+    width: 100%;
+    border-bottom: var(--borde1-model);
+    
+    .wrap{
+        height: 3.85em;
+        margin: 0 auto;
+        justify-content: space-between;
+    }
+
+    .brand{
+        
+        canvas{
+            width: 2.3rem;
+            height: 2.3rem;
+            aspect-ratio: 1 / 1;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.15em;
+        }
+    }
+
+    .button svg{
+        color: var(--prime1-color);
+    }
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

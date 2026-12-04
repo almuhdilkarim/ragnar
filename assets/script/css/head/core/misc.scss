@@ -1,0 +1,159 @@
+.core.misc.link,
+.core.misc.buto{
+    gap: .75rem;
+    font-size: .9em;
+    padding: 8px 15px;
+    border-radius: .4em;
+    border: var(--borde1-model);
+    background-color: var(--based2-color);
+
+    .text{
+        gap: .3em;
+        color: var(--light6-color);
+    }
+
+    svg{
+        color: var(--prime1-color);
+    }
+
+    &.time{
+        position: absolute;
+        opacity: 0;
+    }
+}
+
+
+// button round
+.core.misc.link.round,
+.core.misc.buto.round {
+    width: 1rem;
+    height: 2rem;
+    border-radius: 50px;
+    justify-content: center;
+}
+
+
+// button peel
+.core.misc.link.peel,
+.core.misc.buto.peel {
+    border-radius: 50px;
+}
+
+
+.core.misc.info {
+    gap: 1.1em;
+    display: flex;
+
+    &.info{
+        svg{
+            color: var(--notife-infor);
+        }
+    }
+
+    &.error{
+        svg{
+            color: var(--notife-error);
+        }
+    }
+
+    &.warning{
+        svg{
+            color: var(--notife-warns);
+        }
+    }
+
+    &.normal{
+        svg{
+            color: var(--notife-norma);
+        }
+    }
+
+    &.doned{
+        svg{
+            color: var(--notife-doned);
+        }
+    }
+
+
+    &.time{
+        position: absolute;
+        opacity: 0;
+    }
+}
+
+
+.core.misc.pile {
+    gap: .75em;
+
+    &.main {
+        border-bottom: var(--borde1-model);
+        .icon{
+            padding: 0.2rem .5rem 0.5rem .5rem;
+        }
+    }
+
+    &.main.ltr {
+        .icon{
+            border-right: var(--borde1-model);
+        }
+    }
+
+    &.main.rtl {
+        position: relative;
+        justify-content: end;
+
+        .icon{
+            border-left: var(--borde1-model);
+        }
+
+        .heads{
+            margin-right: auto;
+        }
+    }
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

@@ -1,0 +1,69 @@
+
+<!-- 
+ * land main.
+ *
+ * render model for main home page.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+<!-- cluster -->
+{{- $room := slice -}}
+{{- range .Params.class -}}
+    {{ $name := printf "Class %s" .room }}{{ $room =  $room | append ( dict "size" .size "head" $name "text" "capacity" )  }}
+{{- end -}}
+
+
+<!-- post post type -->
+<section id="land-goal" class="sector">
+    <div class="subhead">
+        {{- partial "core/misc/pile" ( dict "icon" "activity" "label" ( T "activity" ) "model" "ltr-box" ) -}}
+    </div>
+    <div class="subside">
+        {{- partial "core/part/desc" . -}}
+        {{- partial "core/card/dots" ( .Store.Get "cont_post" ) -}}
+    </div>
+</section>
+
+<section id="land-main">
+    <div class="left">
+        <section id="land-size" class="sector">
+            <div class="subhead">
+                {{- partial "core/misc/pile" ( dict "icon" "table" "label" ( T "cluster" )  ) -}}
+            </div>
+            <div class="subside">
+                {{- partial "core/card/numb.html" $room -}}
+            </div>
+        </section>
+        <section id="land-info" class="sector">
+            <div class="subhead">
+                {{- partial "core/misc/pile" ( dict "icon" "bookmark" "label" ( T "information" )  ) -}}
+            </div>
+            <div class="subside">
+                {{- partial "core/part/page" . -}}
+            </div>
+        </section>
+    </div>
+    <div class="right">
+        <section id="land-requ" class="sector">
+            <div class="subhead">
+                {{- partial "core/misc/pile" ( dict "icon" "layers" "label" ( T "requirement" )  ) -}}
+            </div>
+            <div class="subside">
+                {{- partial "core/card/icov" .Params.require -}}
+            </div>
+        </section>
+        <section id="land-agen" class="sector">
+            <div class="subhead">
+                {{- partial "core/misc/pile" ( dict "icon" "shield" "label" ( T "publisher" )  ) -}}
+            </div>
+            <div class="subside">
+               {{ partial "core/user/agen" ( .Store.Get "hook_base_data_orga" ) }}
+            </div>
+        </section>
+    </div>
+</section>

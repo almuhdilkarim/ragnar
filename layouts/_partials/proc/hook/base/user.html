@@ -1,0 +1,56 @@
+{{- $repo_data := .Store.Get "data_repo" }}
+{{- $agen_json := "datum/owne.json" }}
+{{- $cont_json := "datum/cont.json" }}
+
+
+
+<!-- AGEN DATA -->
+{{ $agen_data := "" }}
+
+{{- if resources.Get $agen_json -}}
+    {{- $agen_data = partial "auxe/seed" $agen_json -}}
+{{- else -}}
+    {{- $agen_data = partial "auxe/seed" $repo_data.owner.url -}}
+{{- end -}}
+
+{{- .Store.Set "hook_base_data_orga" $agen_data -}}<!-- delete after convert -->
+{{- site.Store.Set "user_agen_data" $agen_data -}}
+
+
+<!-- CONT DATA -->
+{{- $data_cont := "" -}}
+
+{{- if resources.Get $cont_json -}}
+    {{- $data_cont = partial "auxe/seed" $cont_json -}}
+{{- else -}}
+    {{- $data_cont = partial "auxe/seed" $repo_data.contributors_url -}}
+{{- end -}}
+
+{{- .Store.Set "hook_base_data_cont" $data_cont -}} <!-- delete after convert -->
+{{- site.Store.Set "user_cont_data" $data_cont -}}
+
+
+{{- range $data_cont -}}
+
+    <!-- setup user data keys  -->
+    {{- $user_loca := ( printf "datum/team/%s.json" .login ) -}}
+    {{- $data_keys := printf "userdata_%s" .login -}}
+    {{- $data_user := "" -}}
+
+    {{- if resources.Get $user_loca -}}
+        
+        {{- $data_user = partial "auxe/seed" $user_loca -}}
+    {{ else }}
+
+        {{- $data_user = partial "auxe/seed" .url -}}
+    {{- end -}}
+
+    {{- site.Store.Set $data_keys $data_user -}}
+
+{{- end -}}
+
+
+
+
+
+

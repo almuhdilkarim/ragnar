@@ -1,0 +1,63 @@
+/**
+ * core _init.
+ *
+ * deffers core library loader stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+@import "../view/part/vars.scss";
+@import "../view/part/wrap.scss";
+
+
+@import "./misc.scss";
+@import "./view.scss";
+@import "./icon.scss";
+@import "./tabe.scss";
+@import "./typo.scss";
+@import "./pool.scss";
+@import "./meet.scss";
+@import "./page.scss";
+@import "./code.scss";
+@import "./kind.scss";
+
+
+
+@import "../base/hero/peel.scss";
+@import "../base/foot/mini.scss";
+@import "../base/navs/mini.scss";
+
+
+
+// xs: extra small
+@media only screen and (max-width: 575.98px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1400px) {
+}

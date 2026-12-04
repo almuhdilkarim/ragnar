@@ -1,0 +1,24 @@
+/**
+ * core head.
+ *
+ * deffers header styles library.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+header{
+    backdrop-filter: blur(4px);
+    background: rgba(0,0,0,.2);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.gradient-bg{
+    backdrop-filter: blur(4px);
+    background: rgba(0,0,0,.2);
+    -webkit-backdrop-filter: blur(4px);
+}

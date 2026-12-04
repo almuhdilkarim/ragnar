@@ -1,0 +1,60 @@
+<!-- 
+ * land side.
+ *
+ * render sidebar for  home page.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+
+<!-- status render  -->
+{{- $data := .Store.Get "stat_post" -}}
+{{- $data = dict "data" $data }}
+{{- partial "base/zone/dual.html" $data -}}
+
+
+<!-- counter render  -->
+{{ $data := .Store.Get "cont_post" }}
+{{- $data = dict "icon" "activity" "label" ( T "activity" ) "data" $data }}
+{{- partial "base/zone/dots.html" $data -}}
+
+
+<!-- require render -->
+{{ $data := .Params.require }}
+{{- $data = dict "icon" "layers" "label" ( T "requirement" ) "data" $data }}
+{{- partial "base/zone/icov.html" $data -}}
+
+
+<!-- pubs render -->
+{{- $orga_data := .Store.Get "hook_base_data_orga" -}}
+{{- $orga_data = dict "icon" "shield" "label" ( T "publisher" ) "model" "ltr-box" "data" $orga_data -}}
+{{ partial "base/user/orga" $orga_data }}
+
+
+
+<!-- team render -->
+{{- $cont_data := .Store.Get "hook_base_data_cont" -}}
+{{- $cont_data = dict "icon" "users" "label" ( T "contributor" ) "model" "ltr-box" "data" $cont_data -}}
+{{ partial "base/user/cont.html" $cont_data }}
+
+
+<!-- start learn -->
+{{- $locks_find := 0 -}}
+
+<section class="init main sector">
+
+    {{- range .Site.RegularPages -}}
+        {{- if and ( strings.Contains .Path "/post/" ) ( eq $locks_find 0 ) -}}
+            {{- $meet := ( dict "id" "take-page" "icon" "user-plus" "label" "Start Learning" "size" "lg" "link" .RelPermalink ) -}}
+            {{- partial "base/part/buto.html" $meet -}}
+            {{- $locks_find = 1 -}}
+        {{- end -}}
+    {{- end -}}
+    
+</section>

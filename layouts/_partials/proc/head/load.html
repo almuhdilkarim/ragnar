@@ -1,0 +1,38 @@
+<!-- 
+ * proc head.
+ *
+ * load critical asset and head section.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+<!-- site basedata -->
+{{- partialCached "proc/hook/base/core" . "site_core" -}}
+{{- partialCached "proc/hook/base/octo" . "site_octo" -}}
+{{- partialCached "proc/hook/base/user" . "site_user" -}}
+
+
+<!-- page basedata -->
+{{- partial "proc/hook/page/user" . -}}
+
+
+<!-- load pagedata -->
+{{- partial "proc/hook/plug/page" . -}}
+{{- partial "proc/hook/plug/part" . -}}
+
+
+<!-- load metadata -->
+{{- partial "proc/meta/core" . -}}
+{{- partial "proc/meta/open" . -}}
+
+
+<!-- load script -->
+{{- partial "proc/head/aset" . -}}
+
+
+<!-- load jsonld -->
+{{- partial "proc/meta/json" . -}}

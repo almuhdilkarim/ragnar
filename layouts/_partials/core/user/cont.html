@@ -1,0 +1,15 @@
+{{- with site.Store.Get "user_cont_data" -}}
+<ul class="core user cont">
+    {{- range . -}}
+        <li class="item list-none">
+            {{- $author := "" -}}
+            {{- $profil := "" -}}
+            {{- $avatar := "" -}}
+            {{- with .login -}}{{- $author = . -}}{{- end -}}
+            {{- with .html_url -}}{{- $profil = . -}}{{- end -}}
+            {{- with .avatar_url -}}{{- $avatar = . -}}{{- end -}}
+            {{- partial "core/user/user" (dict "pict" $avatar "name" $author "link" $profil ) -}}
+        </li>
+    {{- end -}}
+</ul>
+{{- end -}}

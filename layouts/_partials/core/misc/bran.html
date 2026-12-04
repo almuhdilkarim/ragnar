@@ -1,0 +1,7 @@
+{{- $logo := site.Store.Get "site_logo" -}}
+{{- $name := site.Store.Get "site_name" -}}
+
+<div href="/" class="brand flex-y">
+    {{- partialCached "auxe/draw" (dict "link" $logo  "wrat" "1" "hrat" "1" "load" "critical" ) -}}
+    <h1 class="heading">{{ $name }}</h1>
+</div>

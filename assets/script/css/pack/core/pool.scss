@@ -1,0 +1,107 @@
+/**
+ * pool main.
+ *
+ * critical content index pool main sytlesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+.core.pool.post {
+
+    .item{
+        
+        cursor: pointer;
+
+        .meta {
+            transition: color 0.25s ease, padding-left 0.25s ease;
+        }
+
+        &:hover .meta {
+            padding-left: .5em;
+            color: var(--light1-color);
+        }
+    }
+
+    .item.active .text {
+        font-weight: bold;
+        color: var(--light1-color);
+    }
+}
+
+
+body[open-lang="open"] {
+
+    #open-lang{
+        z-index: 3;
+    }
+
+   .core.pool.lang{
+        position: absolute;
+        right: 4.5em;
+        z-index: 2;
+        opacity: 1;
+        margin-top: -2em;
+
+        ul{
+            margin-top: 1.15em;
+            padding: .35em 2em;
+            border-radius: .5em;
+            border: var(--borde2-model);
+            background-color: rgba(16,19,25,0.7);
+            li { 
+                width: 85px;
+                font-size: .95em;
+                list-style: none;
+                margin-block: 1em;
+            }
+        }
+    }
+}
+
+
+
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

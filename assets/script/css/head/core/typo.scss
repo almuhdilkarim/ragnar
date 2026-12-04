@@ -1,0 +1,379 @@
+/**
+ * core typo.
+ *
+ * critical typhography stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+// heading
+
+h1, h2, h3, h4, h5, h6 {
+    hyphens: auto; 
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 1.5em;
+    word-break: break-word;
+    text-transform: capitalize;
+    color: var(--light1-color);
+}
+
+
+h1, h2, h3, h4 {
+    margin-bottom: 0.75em;
+    padding-bottom: 0.2em;
+}
+
+
+h5, h6{
+    margin-bottom: 0.6em;
+    padding-bottom: 0.2em;
+}
+
+
+//--[1] heading 1
+
+.wiki{
+    counter-reset: h1;
+}
+
+h1 {
+    counter-reset: h2;
+    font-size: 1.5em;  
+}
+
+
+.article-title {
+    font-size: 1.8em;
+    margin-bottom: 1.5em;  
+}
+
+.wiki h1:before {
+    counter-increment: h1;
+    content: counter(h1);
+} 
+
+
+
+//--[2] heading 2
+h2 {
+    counter-reset: h3;
+    font-size: 1.4em; 
+}
+
+
+.wiki h2:before {
+    counter-increment: h2;    
+    content: counter(h1) "." counter(h2);
+}
+
+
+//--[3] heading 3
+h3 {
+    counter-reset: h4;
+    font-size: 1.3em;
+}
+
+
+.wiki h3:before {
+    counter-increment: h3;
+    content: counter(h1) "." counter(h2) "." counter(h3);
+}
+
+
+//--[4] heading 4
+h4 {
+    counter-reset: h5;
+    font-size: 1.25em;
+}
+
+
+.wiki h4:before {
+    counter-increment: h4;
+    content: counter(h1) "." counter(h2) "." counter(h3) "." counter(h4);
+}
+
+
+//--[5] heading 5
+h5 {
+    counter-reset: h6;
+    font-size: 1.2em; 
+}
+
+.wiki h5:before {
+    counter-increment: h5;
+    content: counter(h1) "." counter(h2) "." counter(h3) "." counter(h4) "." counter(h5);
+}
+
+
+//--[6] heading 6
+h6 {
+    font-size: 1.15em; 
+}
+
+.wiki h6:before {
+    counter-increment: h6;
+    content: counter(h1) "." counter(h2) "." counter(h3) "." counter(h4) "." counter(h5) "." counter(h6);
+}
+
+
+// paragraph
+p {
+    width: 100%; 
+    text-wrap: wrap;
+    line-height: 1.6;
+    font-size: 1.05em;
+    margin-block: 0.95lh;
+}
+
+
+// link
+a {
+    color: var(--light3-color);
+    text-decoration: none;
+}
+
+
+
+blockquote {
+    line-height:1.2;
+    margin:2rem 0;
+	font-size: 1em;
+	position: relative;
+    border-radius: .5rem;
+	padding:1em 1rem 1em 3.5em;
+    background:var(--based2-color);
+	border-left:3px solid var(--orang1-color) ;
+	
+	
+    &::before{
+        top:5px;
+        left: 10px;
+        font-size:4em;
+        content: "\201C";
+        font-weight: bold;
+        position: absolute;
+        color:var(--button-02);
+    }
+
+    &::after{
+        content: '';
+    }
+
+	p{
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+        line-height: 1.3;
+        font-size: 1.05rem !important;
+	}
+
+    strong, em{
+        display:block;
+        margin-top:1em;
+		font-size: .9rem;
+		font-weight: bold;
+		text-align: right;
+        margin-right: 1em;
+        color:var(--color-02);
+		font-style: italic;
+    }
+}
+
+
+
+.footnotes{
+
+    ol li{
+        padding: 0em !important;
+    }
+
+    p{
+        font-size: .9em;
+        
+    } 
+}
+
+.heads.upper, .text.upper {
+    text-transform: uppercase;
+}
+
+
+.heads.capital, .text.capital {
+    text-transform: capitalize;
+}
+
+
+.heads.lower, .text.lower {
+    text-transform: lowercase;
+}
+
+
+.text, .heads {
+    margin: 0;
+    display: flex;
+    line-height: 1.2;
+} 
+
+
+.heads {
+    margin: 0;
+    flex-wrap: nowrap;
+    text-wrap: nowrap;
+    font-weight: bold;
+}
+
+
+.heads.xl {
+    font-size: 1em;
+}
+
+
+.heads.lg {
+   font-size: 9.5em;
+}
+
+
+.heads.md {
+    font-size: 9.3em;
+}
+
+
+.heads.sm {
+    font-size: .865em;
+}
+
+
+.heads.xs {
+    font-size: .845em;
+}
+
+
+.text{
+    line-height: 1.5;
+    font-weight: normal;
+}
+
+
+.text.xl {
+    font-size: 1.05em;
+}
+
+
+.text.lg {
+    font-size: 1em;
+}
+
+
+.text.md {
+    font-size: .95em;
+}
+
+
+.text.sm {
+    font-size: .9em;
+}
+
+
+.text.xs {
+    font-size: .8em;
+}
+
+.text.xss {
+    font-size: .75em;
+}
+
+.text.bold {
+    font-weight: bold;
+}
+
+
+.text.gray {
+    color: var(--darks6-color);
+}
+
+
+.nowrap{
+    text-wrap: nowrap;
+}
+
+
+// code
+pre{
+    padding: 1em;
+    margin: 1.5em 0;
+    overflow-y: scroll;
+    border-radius: .5em;
+}
+
+
+// list
+
+.page{
+
+
+    ol, ul {
+        margin-left: 1rem;
+         margin-inline-start: 1em;
+    } 
+
+    li {
+        padding: .3rem 0;
+        margin-block: 1lh;
+        padding-inline-start: .65rem;
+    }
+
+    a {
+        color:var(--avisit-color);
+        text-decoration: underline;
+    }
+
+    a:visited {
+        color:var(--visits-color);
+    }
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

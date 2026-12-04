@@ -1,0 +1,39 @@
+<!-- 
+ * hook base octo.
+ *
+ * seed data from github.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage hook
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<!-- PREP DATA -->
+{{- $repo_raws := ( site.GetPage "/" ).Params.github -}}
+
+<!-- repo name -->
+{{- $repo_name := $repo_raws | path.Base  -}}
+
+<!-- repo user -->
+{{- $repo_user := index ( split $repo_raws "/" ) 3 -}}
+
+<!-- repo link -->
+{{- $repo_link := printf "https://api.github.com/repos/%s/%s" $repo_user $repo_name -}}
+{{- $repo_loca := "datum/repo.json" }}
+
+
+
+<!-- REPO DATA -->
+{{ $data_repo := "" }}
+
+{{- if resources.Get $repo_loca -}}
+    {{- $data_repo = partial "auxe/seed" $repo_loca -}}
+{{- else -}}
+    {{- $data_repo = partial "auxe/seed" $repo_link -}}
+{{- end -}}
+
+{{- .Store.Set "hook_base_data_repo" $data_repo -}}
+{{- .Store.Set "data_repo" $data_repo -}}

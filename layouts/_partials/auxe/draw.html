@@ -1,0 +1,52 @@
+<!-- 
+ * auxe draw.
+ *
+ * render image to canvas with critical and lazy load support for themes developer.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage auxe
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{- $rheig := "9" -}}
+{{- $rweig := "16" -}}
+{{- $loads := "normal" -}}
+{{- $thumb := resources.Get "img/banner.png" -}}
+
+
+{{- with .link -}}
+
+    {{- with resources.Get . -}}
+        {{- $thumb = .RelPermalink -}}
+    {{- end -}}
+
+    {{- with $.Page.Resources.GetMatch . -}}
+        {{- $thumb = .RelPermalink -}}
+    {{- end -}}
+
+    {{- if or (strings.Contains . "http://") (strings.Contains . "https://") -}}
+
+        {{- $rkeys := dict "key" ( print . (now.Format "2006-01-02") ) -}}
+        {{- $thumb = resources.GetRemote . $rkeys -}}
+
+    {{- end -}}
+
+    {{- if strings.Contains . "https://avatars.githubusercontent.com" -}}
+        {{ $thumb = . }}
+    {{- end -}}
+    
+{{- end -}}
+
+
+{{- with .hrat -}}{{- $rheig = . -}}{{- end -}}
+{{- with .wrat -}}{{- $rweig = . -}}{{- end -}}
+{{- with .load -}}{{- $loads = "critical" -}}{{- end -}}
+
+
+{{- with $thumb -}}
+<div class="canvabox">
+    <canvas class="canvapic {{  $loads -}}" data-url="{{- $thumb -}}" data-rwe="{{- $rweig -}}" data-rhe="{{- $rheig -}}"></canvas>
+</div>
+{{- end -}}

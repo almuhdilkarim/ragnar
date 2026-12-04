@@ -1,0 +1,13 @@
+#!/bin/env bash
+## library loader.
+##
+## gravite library loader for development purpose script.
+##
+## @since 0.0.1
+##
+## @package gravite
+## @subpackage devel
+## @copyright 2025@almuhdilkarim <null@yuros.org>
+
+source "engines/apisrep"
+source "engines/servers"

@@ -1,0 +1,120 @@
+
+.core.card.main{
+    border-radius: .5em;
+    border: var(--borde1-model);
+    background-color: var(--based2-color);
+
+    .card {
+        gap: .75em;
+        flex-basis: 50%;
+        padding: .9em 1em;
+    }
+}
+
+
+.core.card.dots {
+
+    .card {
+        display: flex;
+        margin-block: 1lh;
+        border-radius: .5em;
+        border: var(--borde1-color);
+        padding: .95em 1.5em .95em .75em;
+        background-color: var(--based2-color);
+    }
+
+    .pine {
+        width: .5em;
+        height: .5em;
+        border-radius: 50px;
+        margin: -7px 10px 0px -3px;
+        background-color: var(--light6-color);
+    }
+
+    .meta {
+        margin-left: .15em;
+    }
+
+    .sums{
+        font-size: 150%;
+        margin-top: 5px;
+        margin-left: auto;
+    }
+}
+
+
+.core.card.icov {
+
+
+    .card {
+        gap: .5em;
+        display: flex;
+        align-items: start;
+        margin: 0em 0em 1.5em 0.5em;
+    }
+
+    .card:nth-last-child(1) {
+        margin: 0em 0em 0em 0.5em;
+    }
+
+    .main, .info {
+        padding-left: .75em;
+        border-left: var(--borde1-model);
+    }
+
+    .info{
+        padding-bottom: .5em;
+        border-bottom: var(--borde1-model);
+    }
+    
+    .main{
+        padding-top: .5em;
+    }
+}
+
+
+.core.card.numb {
+    display: flex;
+    margin-left: 0;
+
+    .card{
+        width: 100%;
+        margin-block: 0;
+        padding-inline-start: 0;
+
+        .sums {
+            font-size: 2.25em;
+        }
+    }
+}
+
+
+.core.card.hexo {
+
+    display: flex;
+    margin-inline-start: 0;
+    border-top: var(--borde1-model);
+
+
+
+    .card {
+        width: 100%;
+        margin-block: 0;
+        padding: 1em  1em  0.5em  1em;
+        border-left: var(--borde1-model);
+    }
+
+    .card:nth-child(1) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .meta .text.md {
+        font-size: 110%;
+    }
+
+    svg{
+        width: 1.3em;
+        height: 1.3em;
+    }
+}

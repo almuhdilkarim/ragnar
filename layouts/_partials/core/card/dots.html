@@ -1,0 +1,27 @@
+<!-- 
+ * part dots.
+ *
+ * render card with dots model .
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framwork
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{- with . -}}
+    <ul class="core card dots">
+        {{- range . -}}
+        <li class="card">
+            <div class="pine"></div>
+            <div class="meta">
+                <div class="text xs gray capital">{{ .head }}</div>
+                <div class="text md capital">{{ .info }}</div>
+            </div>
+            <div class="sums text bold flex-y ml-a">{{- .data -}}</div>
+        </li>
+        {{- end -}}
+    </ul>
+{{- end -}}

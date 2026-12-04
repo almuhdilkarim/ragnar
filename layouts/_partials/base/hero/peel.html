@@ -1,0 +1,41 @@
+<!-- 
+ * hero peel.
+ *
+ * render hero with peel model.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{- $hero_thumb := "image/hero.png" -}}
+{{- $hero_metas := "" -}}
+{{- $hero_menus := "" -}}
+
+
+{{- with .thumb -}}{{- $hero_thumb = . -}}{{- end -}}
+{{- with .metas -}}{{- $hero_metas = . -}}{{- end -}}
+{{- with .menus -}}{{- $hero_menus = . -}}{{- end -}}
+
+
+<div class="hero peel">
+    {{- partial "core/kind/figure" (dict "data" $hero_thumb "view" "16/6" "mode" "critical" ) -}}
+    <div class="flex-y panel">
+        <ul class="meta flex-y list-none">
+            {{- with $hero_metas -}}{{- range . -}}
+            <li class="item">
+                {{ partial "core/misc/link" ( dict "icon" .icon "text" .info "link" .link "mode" "peel" ) }}
+            </li>
+            {{- end -}}{{- end -}}
+        </ul>
+        <ul class="menu flex-y list-none">
+            {{- with $hero_menus -}}{{- range . -}}
+            <li class="item">
+                {{- partial "core/misc/buto" ( dict "uniq" .uniq "icon" .icon "text" .text  "link" .link "mode" "peel" ) -}}
+            </li>
+            {{- end -}}{{- end -}}
+        </ul>
+    </div>
+</div>

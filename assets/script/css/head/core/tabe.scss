@@ -1,0 +1,103 @@
+/**
+ * core tabe.
+ *
+ * critical table stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+th,
+td {
+	padding: .6rem 1rem;
+	color: var(--light4-color);
+	background-color: var(--darks2-02);
+}
+
+
+th {
+	text-align: left;
+	border: var(--borde1-model);
+}
+
+
+thead {
+	border-color: var(--darks6-color);
+	th {
+		text-align: center;
+		color: var(--light1-color);
+		background-color: var(--darks2-color);
+	}
+}
+
+
+table{
+   	overflow: hidden;
+    margin: 2.5rem 0;
+    border-radius: 7px;
+    font-size: .975rem;
+	border-spacing: 0px;
+	border: var(--borde1-model);
+}
+
+
+tbody {
+	tr {
+        border: var(--borde1-model);
+        background-color: var(--background-02);
+	}
+
+	td {
+		border-right: 1px solid var(--darks6-color);
+		border-bottom: 1px solid var(--darks6-color);
+	}
+
+	td:last-child{
+		border-right: 0;
+	}
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

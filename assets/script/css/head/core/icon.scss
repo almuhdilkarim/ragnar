@@ -1,0 +1,97 @@
+/**
+ * core icon.
+ *
+ * critical icon stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+.icon.lg svg {
+    width: 1.7em;
+    height: 1.7em;
+}
+
+.icon.md svg {
+    width: 1.4em;
+    height: 1.4em;
+}
+
+.icon.sm svg {
+    width: 1.3em;
+    height: 1.3em;
+}
+
+.icon.xs svg {
+    width: 1.2em;
+    height: 1.2em;
+}
+
+.icon-box {
+    border-radius: .3em;
+    border: var(--borde1-model);
+    background-color: var(--based2-color);
+}
+
+.icon-box.md{
+    width: 2.6em;
+    height: 2.6em;
+}
+
+.icon-box.md svg{
+    width: 1.4em;
+    height: 1.4em;
+}
+
+.icon-box.sm svg{
+    
+}
+
+.icon-box.xs svg{
+    
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

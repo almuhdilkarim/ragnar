@@ -1,0 +1,97 @@
+#!/bin/env bash
+## gravite apigen.
+##
+## gravite api load loader for development purpose script.
+##
+## @since 0.0.1
+##
+## @package gravite
+## @subpackage devel
+## @copyright 2025@almuhdilkarim <null@yuros.org>
+
+
+function gravite_apigen_prepare() {
+
+    local link=$(yq -f extract '.github' content/_index.md)
+    local path="$(echo $link | grep / | cut -d/ -f4- | cut -d? -f1)"
+    local host=$(echo "$link" | awk -F/ '{print $3}')
+    local user=$(echo "$path" | cut -d/ -f1)
+    local repo="${link##*/}" 
+ 
+    # repo path
+    gitpath="${user}/${repo}"
+
+    # repo host
+    if [[ $host == "github.com" ]];then
+        gitrepo="https://api.github.com"
+    fi
+    
+    mkdir -p assets/datum/team
+}
+
+
+## get course repo data
+function gravite_apigen_getrepo() {
+
+    local take_data="$gitrepo/repos/$gitpath"
+    local data_repo="./assets/datum/repo.json"
+
+
+    # take data
+    curl "$take_data" > "$data_repo"
+}
+
+
+## get course owners nfo
+function gravite_apigen_getowne() {
+
+    local data_path="./assets/datum/repo.json"
+    local data_owne="./assets/datum/owne.json"
+
+    # lead data
+    local take_data=$(jq -r '.owner.url' "$data_path")
+    curl "$take_data" > "$data_owne"
+}
+
+
+## get course contributor
+function gravite_apigen_getcont() {
+
+    local data_path="./assets/datum/repo.json"
+    local data_cont="./assets/datum/cont.json"
+
+    # team data
+    local take_data=$(jq -r '.contributors_url' "$data_path")
+    curl "$take_data" > "$data_cont"
+}
+
+
+## get course user profle
+function gravite_apigen_getuser() {
+
+    local data_path="./assets/datum/cont.json"
+
+    jq -r '.[] | @base64' "$data_path"  | while read -r row; do
+
+        decode() {
+            echo "${row}" | base64 --decode | jq -r "${1}"
+        }
+
+        # Set each property of the row to a variable
+        local take_data=$(decode '.url')
+        local data_name=$(decode '.login')
+      
+        local data_user="assets/datum/team/$data_name.json"
+
+        curl "$take_data" > "$data_user"
+    done
+}
+
+
+function gravite_apigen() {
+    gravite_apigen_prepare
+    gravite_apigen_getrepo
+    gravite_apigen_getowne
+    gravite_apigen_getcont
+    gravite_apigen_getuser
+}

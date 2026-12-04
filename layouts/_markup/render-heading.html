@@ -1,0 +1,16 @@
+<!-- 
+ * auto generate heading id.
+ *
+ * render and generate uniq id on every heading level.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage markup
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<h{{ .Level }} id="rozard-heading-{{ .Level }}-{{ .Anchor }}" {{- with .Attributes.class }} class="{{ . }}" {{- end }}>
+  {{ .Text }}
+</h{{ .Level }}>

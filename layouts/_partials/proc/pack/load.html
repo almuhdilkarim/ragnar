@@ -1,0 +1,134 @@
+<!-- 
+ * main pack.
+ *
+ * render deferring style or script.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+{{- $pathers := .Store.Get "post_path" }}
+
+{{- $css_src := printf "script/css/pack/%s.scss" $pathers -}}
+{{- $css_des := printf "assets/css/%s.css"       $pathers -}}
+
+
+
+<!-- styles render -->
+{{- with resources.Get $css_src -}}
+
+    {{- $option := dict "outputStyle" "compressed" "targetPath" $css_des }}
+    {{- $releas := . | toCSS $option | minify | fingerprint "sha256" -}}
+    {{- $devels := . | toCSS $option -}}
+
+    {{- if hugo.IsDevelopment -}}
+
+        <link id="styles" rel="preload" href="{{ $devels.RelPermalink }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link id="styles" rel="stylesheet" href="{{ $devels.RelPermalink }}"></noscript>
+
+    {{ else }}
+
+        <link id="styles" rel="preload" href="{{ $releas.RelPermalink }}" integrity="{{ $devels.Data.Integrity }}" media="all" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link id="styles" rel="stylesheet" href="{{ $releas.RelPermalink }}" integrity="{{ $devels.Data.Integrity }}" media="all"></noscript>
+
+       
+    {{- end -}}
+{{- end -}}
+
+
+
+
+<!-- VEND SCRIPT -->
+{{- $mermaid_data := ( .Store.Get "list_data" ).Store.Get "block_mermaid" -}}
+{{- $mermaid_data = .Store.Get "block_mermaid" -}}
+
+
+{{- with $mermaid_data -}}
+    <script id="vend-mermaid" type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs';
+
+        mermaid.initialize({
+            startOnLoad: true,
+            securityLevel: 'loose',
+            darkMode: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#9ea0ff',
+                primaryTextColor: '#EFEFEF',
+                nodeBorder: '#FF0000',
+                mainBkg: '#7b69ff',
+                secondaryColor: '#ff4545',
+                noteBkgColor: '#ff4545',
+                noteTextColor: '#F2F3F2',
+                secondaryTextColor: '#B5B5B5',
+                clusterBkg: '#7b69ff',
+            }
+        });
+    </script>
+{{- end -}}
+
+
+<!-- LOAD SCRIPT -->
+{{- with resources.Get "script/jsx/pack/core/load.js" -}}
+
+    {{- $render := . | minify -}}
+
+    {{- if hugo.IsDevelopment -}}
+
+        {{- $option := dict "minify" false "sourceMap" "external" "target" "esnext" "targetPath" "assets/jsx/load.js" -}}
+
+        {{- with $render | js.Build $option -}}
+            <script id="gravite-script-loader" src="{{ .RelPermalink }}" crossorigin="anonymous" defer></script>
+        {{- end -}}
+
+    {{- else -}}
+
+        {{- $option := dict "minify" true "sourceMap" "external" "target" "esnext" "targetPath" "assets/jsx/load.js" -}}
+
+        {{- with $render | js.Build $option | fingerprint  -}}
+            <script id="gravite-script-loader" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+        {{- end -}}
+
+
+    {{- end -}}
+
+{{ end }}
+
+
+
+<!-- PAGE SCRIPT -->
+{{- $jsx_src := printf "script/jsx/pack/main.js" -}}
+{{- $jsx_ove := printf "script/jsx/pack/%s.js" $pathers -}}
+{{- $jsx_des := printf "assets/jsx/%s.js"      $pathers -}}
+{{- with resources.Get $jsx_ove -}}{{- $jsx_src = . -}}{{- end -}}
+
+
+<!-- script render -->
+{{- with resources.Get $jsx_src -}}
+
+    {{- $render := . -}}
+
+    {{- if hugo.IsDevelopment -}}
+
+        {{- $option := dict "minify" false "sourceMap" "external" "target" "esnext" "targetPath" $jsx_des -}}
+
+        {{- with $render | js.Build $option -}}
+            <script id="script" src="{{ .RelPermalink }}" crossorigin="anonymous" defer></script>
+        {{- end -}}
+
+    {{- else -}}
+
+        {{- $option := dict "minify" true "sourceMap" "external" "target" "esnext" "targetPath" $jsx_des -}}
+
+        {{- with $render | js.Build $option | fingerprint  -}}
+            <script id="script" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+        {{- end -}}
+
+    {{- end -}}
+
+{{- end -}}

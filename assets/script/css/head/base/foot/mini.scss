@@ -1,0 +1,75 @@
+/**
+ * core foot style.
+ *
+ * critical footer element stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+footer{
+    display: none;
+
+    canvas{
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+}
+
+// xs: extra small
+@media only screen and (min-width:420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+    footer{
+        clear: both;
+        
+        &, .wrap{
+            display: flex;
+        }
+
+        .brand{
+            margin-left: auto;
+        }
+
+        .credit {
+            width: 100%;
+            text-wrap: nowrap;
+        }
+    }
+}
+
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+    footer{
+        margin: 0;
+    }
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

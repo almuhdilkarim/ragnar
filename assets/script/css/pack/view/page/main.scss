@@ -1,0 +1,112 @@
+/**
+ * item main.
+ *
+ * deffers style for item main posttype.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+@import "../../core/_init.scss";
+@import "../part/hero.scss";
+@import "../part/wrap.scss";
+@import "../part/pond.scss";
+
+
+body[open-chat="open"] {
+
+    #module{
+        opacity: 0;
+        z-index: -1;
+        position: fixed;
+        transition: opacity 0s ease;
+    }
+
+    #forums {
+        opacity: 1;
+        z-index: 1;
+        position: relative;
+        transition: opacity 1s ease;
+    }
+
+    #open-chat{
+        border: 1px solid var(--prime5-color);
+        transition: border 0.5s ease;
+
+        .text{
+            color: var(--prime5-color);
+            transition: border 0.5s ease;
+        }
+    }
+
+    
+}
+
+body[open-read="open"] {
+
+    main {
+        display: block;
+    }
+
+    #navpage,
+    #session {
+        width: 0;
+        opacity: 0 ;
+        z-index: -5;
+        overflow: hidden;
+        position: absolute;
+        transition: width 0.25s ease;
+    }
+
+
+    #banner, #content{
+        width: 60%;
+        margin: auto;
+        transition: width 0.25s ease;
+    }
+
+
+    #banner {
+        margin-bottom: 2em;
+    }
+
+    #open-read{
+        border: 1px solid var(--prime6-color);
+        transition: border 0.5s ease;
+
+        .text{
+            color: var(--prime6-color);
+            transition: border 0.5s ease;
+        }
+    }
+}
+
+
+
+.post {
+
+    #open-chat:hover{
+        border: 1px solid var(--prime5-color);
+        transition: border 0.25s ease;
+
+        .text{
+            color: var(--prime5-color);
+            transition: border 0.25s ease;
+        }
+    }
+
+
+    #open-read:hover{
+        border: 1px solid var(--prime6-color);
+        transition: border 0.25s ease;
+
+        .text{
+            color: var(--prime6-color);
+            transition: border 0.25s ease;
+        }
+    }
+}

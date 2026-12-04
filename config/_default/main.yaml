@@ -1,0 +1,20 @@
+title: luther
+baseURL: https://gravite.org/
+enableGitInfo: true
+summaryLength: 10000
+pygmentsUseClasses: true
+defaultContentLanguage: id
+
+languages:
+  id:
+    weight: 0
+    disabled: false
+    languageCode: 'id-ID'
+    languageName: 'Bahasa'
+    languageDirection: ''
+  en:
+    weight: 1
+    disabled: false
+    languageCode: 'en-US'
+    languageName: 'English'
+    languageDirection: ''

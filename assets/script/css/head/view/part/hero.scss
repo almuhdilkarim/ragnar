@@ -1,0 +1,87 @@
+.hero.peel{
+    .meta {
+        display: none;
+    }
+}
+
+
+
+// xs: extra small
+@media only screen and (min-width: 460px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+    .hero.peel {
+
+        .meta {
+            display: flex;
+        }
+        
+        .canvabox {
+            aspect-ratio: 16 / 8; 
+        }
+    }
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+    .hero.peel {
+
+      
+        .canvabox {
+            aspect-ratio: 16 / 7; 
+        }
+    }
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+    .hero.peel{
+        margin-top: 0em;
+    }
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+    .hero.peel {
+        .canvabox {
+            aspect-ratio: 16 / 6.5; 
+        }
+    }
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+    
+    .hero.peel {
+
+        .canvabox {
+            aspect-ratio: 16 / 5.5; 
+        }
+    }
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+   
+    
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+    .hero.peel {
+        
+        .canvabox {
+            aspect-ratio: 16 / 5.75; 
+        }
+    }
+}

@@ -1,0 +1,91 @@
+/**
+ * core foot style.
+ *
+ * deffers footer element stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+footer{
+    margin: 5.5rem 0 0.5rem 0;
+
+    .brand{ 
+        justify-content: end;
+
+        .credit{
+            color: var(--velve1-color );
+            margin-left: .5em;
+        }
+    }
+    
+    .wrap{
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .text{
+        font-size: .8rem;
+        margin-left: .5em;
+        flex-wrap: nowrap;
+    }   
+
+    .text.normal.gray{
+        margin: auto;
+        margin-top: 10px;
+    }
+}
+
+
+.mermaid{
+    .actor-line{
+        stroke: red;
+    }
+}
+
+// xs: extra small
+@media only screen and (max-width: 575.98px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+    footer{
+
+        .wrap{
+            display: flex;
+        }
+
+        .brand{
+            justify-content: start;
+        }
+    }
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+    footer {
+        margin: 0;
+    }
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1536px) {
+}

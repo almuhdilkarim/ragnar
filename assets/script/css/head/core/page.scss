@@ -1,0 +1,13 @@
+// timing page method
+
+#release{
+    position: fixed;
+    z-index: -2;
+    opacity: 0;
+}
+
+
+.timestamp{
+    position: absolute;
+    opacity: 0;
+}

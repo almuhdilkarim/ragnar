@@ -1,0 +1,26 @@
+<!-- 
+ * part numb.
+ *
+ * render number block model.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{- with . -}}
+
+    <ul class="core card numb">
+    {{- range . -}}
+        <li class="card flex-y">
+            {{- with .size -}}<div class="sums">{{ . }}</div>{{- end -}}
+            <div class="meta">
+                {{- with .head -}}<p class="text xs gray capital">{{ . }}</p>{{- end -}}
+                {{- with .text -}}<p class="text sm bold capital">{{ . }}</p>{{- end -}}
+            </div>
+        </li>
+    {{- end -}}
+    </ul>
+{{- end -}}

@@ -1,0 +1,61 @@
+
+<!-- 
+ * part hero.
+ *
+ * populate hero dan call core block.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<!-- THUMB METADATA  -->
+{{- $thumb := resources.Get .Params.thumbs -}}
+
+
+<!-- SESSION METADATA  -->
+{{- $meets := "overview" -}}
+{{- with ( .Site.GetPage "section" .Section ).Params.weight -}}
+    {{- $meets = printf "Session %d" . -}}
+{{- end -}}
+
+
+<!-- MODULE METADATA -->
+{{- $posts := "Introductions" -}}
+{{- with ( .Store.Get "post_data" ).Params.stage -}}
+    {{- $posts = printf "Module %d" . -}}
+{{- end -}}
+
+
+{{- $icons := "home" -}}
+{{- with ( .Store.Get "pane_icon" ) }}{{- $icons = . -}}{{- end -}}
+
+
+<!-- metas -->
+{{- $metas := slice -}}
+
+{{- if eq .IsHome true -}}
+    {{- range first 1 .Site.Pages.ByWeight -}}
+        {{- $metas = $metas | append ( dict "uniq" "begin-task" "icon" "play" "link" .RelPermalink "info" "Start Learning" ) -}}
+    {{- end -}}
+{{- end -}}
+
+{{- if eq .IsHome false }}
+    {{- $metas = $metas | append ( dict "icon" "calendar" "link" "#" "info" $meets ) -}}
+    {{- $metas = $metas | append ( dict "icon" $icons     "link" "#" "info" $posts ) -}}
+{{- end -}}
+
+
+<!-- menus -->
+{{- $menus := slice -}}
+{{- $menus = $menus | append ( dict "uniq" "open-lang" "icon" "globe" "link" "#open-lang" "text" ( T "language" ) ) -}}
+{{- $menus = $menus | append ( dict "uniq" "open-isue" "icon" "flag"  "link" site.Home.Params.report "text" "" ) -}}
+
+
+
+<!-- render -->
+{{- $hero := dict "thumb" $thumb "metas" $metas "menus" $menus -}}
+{{- partial "base/hero/peel" $hero -}}

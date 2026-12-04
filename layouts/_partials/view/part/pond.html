@@ -1,0 +1,38 @@
+
+<!-- 
+ * part pond.
+ *
+ * populate data and call core block for post sidebar .
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+<!-- user main data -->
+{{- $user := .Store.Get "hook_base_data_user" -}}
+{{- $time := .Lastmod | time.Format "02/03/2006" }}
+{{ partial "base/user/stat" . }}
+
+
+
+<!-- post post type -->
+{{- $list_post := .Store.Get "list_post" -}}
+{{- $pool_post := dict "head_icon" "layers" "head_name" ( T "module" ) "list_icon" "book" "list_pool" $list_post -}}
+{{- partial "base/pool/main.html" $pool_post -}}
+
+
+<!-- task post type -->
+{{- $list_task := .Store.Get "list_task" -}}
+{{- $pool_task := dict "head_icon" "upload-cloud" "head_name" ( T "assignment" ) "list_icon" "folder" "list_pool" $list_task -}}
+{{- partial "base/pool/main.html" $pool_task -}}
+
+
+<!-- work post type -->
+{{- $list_work := .Store.Get "list_work" -}}
+{{- $pool_work := dict "head_icon" "git-pull-request" "head_name" ( T "training" ) "list_icon" "inbox" "list_pool" $list_work -}}
+{{- partial "base/pool/main.html" $pool_work -}}

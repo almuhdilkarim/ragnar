@@ -1,0 +1,135 @@
+/**
+ * part pond.
+ *
+ * deffers style for item sidebar stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+#navpage{
+    
+    .subside {
+        
+        .list-none:hover a .text{
+            padding-left: .3em;
+            transition: padding-left .25s ease;
+        }
+
+        .list-none.active a,
+        .list-none:hover a {
+            color: var(--light1-color);
+        }
+
+        .list-none.active .feather-book,
+        .list-none:hover .feather-book {
+            color: var(--prime2-color);
+        }
+
+        .list-none.active .feather-folder,
+        .list-none:hover .feather-folder {
+            color: var(--prime3-color);
+        }
+
+        .list-none.active .feather-inbox,
+        .list-none:hover .feather-inbox {
+            color: var(--prime4-color);
+        }
+    }
+}
+
+@media only screen and (max-width: 768px) {
+
+    #navpage {
+
+        .pool.main {
+    
+            .subside{
+                display: grid;
+                grid-template-columns: 100%;
+
+                .item {
+                    margin-block: .65em;
+                }
+            }
+        }
+    }
+}
+
+
+@media only screen and (max-width: 1024px) {
+
+
+    #navpage {
+        .pool.main {
+            left: 5%;
+            bottom: 3em;
+            height: auto;
+            overflow: hidden;
+            border-radius: .5em;
+            width: var(--screen-space); 
+            background-color: var(--based3-color);
+
+            .subhead {
+                margin-bottom: 0;
+                border-bottom: var(--borde1-model);
+                background-color: var(--based2-color);
+               
+                .icon{
+                    padding: .75em;
+                }
+
+                svg{
+                    width: 1.2em;
+                    height: 1.2em;
+                }
+            }
+
+            .subside {
+                display: grid;
+                padding: 1em;
+                grid-template-columns: 50% 50%;
+
+                a {
+                    font-size: 97%;
+                }
+            }
+        }
+    } 
+
+
+    body[data-mobi="post"] {
+
+        #navpage #pool-main-module{
+            z-index: 2;
+            opacity: 1;
+            position: fixed;            
+        }
+    }
+
+
+    body[data-mobi="work"] {
+
+        #navpage #pool-main-training {
+            left: 5%;
+            z-index: 2;
+            opacity: 1;
+            position: fixed;         
+        }
+    }
+
+
+    body[data-mobi="task"] {
+
+        #navpage #pool-main-asssignment {
+            left: 5%;
+            z-index: 2;
+            opacity: 1;
+            position: fixed;         
+        }
+    }
+}

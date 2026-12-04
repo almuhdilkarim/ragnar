@@ -1,0 +1,87 @@
+/**
+ * hero peel.
+ *
+ * critical peel hero stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+.hero.peel{
+    margin-top: 2em;
+    position: relative;
+    
+    .canvabox, .panel {
+        width: 100%;
+    }
+
+    .canvabox {
+        aspect-ratio: 16 / 9; 
+    }
+    
+    canvas{
+        border-radius: .8em;
+    }
+
+    .panel {
+        bottom: 0;
+        padding: 1.2em;
+        position: absolute;
+
+        .meta, .menu {
+            gap: .75em;
+        }
+
+        .menu {
+            margin-left: auto;
+        }
+    }
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 460px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+   
+    
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+
+}

@@ -1,0 +1,71 @@
+
+<!-- 
+ * part meet.
+ *
+ * populate data and render course plan.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+
+
+<section class="boot">
+	<div class="subhead">
+		<div class="tab-head flex-y">
+			<div id="open-meet" class="session item flex-y">
+				{{- partial "auxe/icon" ( dict "type" "layers" "size" "sm" ) -}}
+				<p class="text sm bold capital">{{ T "phase" }}</p>
+			</div>
+			<div id="open-vars" class="sources item flex-y">
+				{{- partial "auxe/icon" ( dict "type" "download-cloud" "size" "sm" ) -}}
+				<p class="text sm bold capital">{{ T "source" }}</p>
+			</div>
+		</div>
+	</div>
+	<div class="subside">
+		<ul id="side-meet">
+			{{- partial "inline/view/sides/session_list.html" . -}}
+		</ul>
+		<ul id="side-vars">
+			{{ partial "core/pool/bind" "static/source" }}
+		</ul>
+	</div>
+</section>
+
+
+<!-- meet list -->
+{{- define "_partials/inline/view/sides/session_list.html" -}}
+
+	{{- $active := .Params.weight -}}
+	{{- if .IsPage -}}{{- $active = .Parent.Params.weight -}}{{- end -}}
+
+	
+	<li class="item flex {{- with .IsHome }} active {{- end -}}">
+		{{- partial "auxe/icon" (dict "type" "calendar" "size" "sm" "view" "icon" ) -}}
+		<a class="infers" href="{{ .Site.BaseURL }}">
+			<p class="text xs gray">{{ T "overview" }}</p>
+			<p class="text sm bold">{{ .Site.Home.Params.label }}</p>
+		</a>
+	</li>
+
+	{{- range sort .Site.Sections ".Params.weight" "asc" -}}
+
+	<li class="item list-none {{- with eq $active .Params.weight }} active {{- end -}}">
+		<div class="infers flex-y">
+			{{- partial "auxe/icon" (dict "type" "calendar" "size" "sm" "view" "icon" ) -}}
+			<a class="sesi" href="{{ .RelPermalink }}">
+				<p class="text xs gray">{{ T "session" }} {{ .Params.weight -}}</p>
+				<p class="text sm bold">{{- .Title | htmlUnescape -}}</p>
+			</a>
+		</div>
+	</li>
+	
+	{{- end -}}
+
+{{- end -}}

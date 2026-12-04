@@ -1,0 +1,170 @@
+/**
+ * part pond.
+ *
+ * critical style for item sidebar stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+#navpage{
+    .pool.main {
+        width: 0;
+        height: 0;
+        opacity: 0;
+        z-index: -2;
+        position: fixed;
+        overflow: hidden;
+    }
+
+    .subhead .icon {
+        .feather-layers{
+            color: var(--prime2-color);
+        }
+
+        .feather-upload-cloud{
+            color: var(--prime3-color);
+        }
+
+        .feather-git-pull-request{
+            color: var(--prime4-color);
+        }
+    } 
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+
+    .work-list{
+        opacity: 1;
+        z-index: 0;
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+}
+
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+    .dots {
+        .subside {
+            grid-template-columns: 100%;
+        }
+    }
+
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}
+
+
+
+.post-list{
+
+    .subhead .icon svg{
+        color: var(--prime4-color);
+    }
+
+    .list-icon .item.active svg,
+    .list-icon .item:hover svg,
+    .list-icon .item.active a,
+    .list-icon .item:hover a {
+        color: var(--prime4-color);
+    }
+}
+
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+    .dots {
+        .subside {
+            grid-template-columns: 100%;
+        }
+    }
+
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+
+    #navpage{
+        .pool.main{
+            opacity: 1;
+            z-index: 0;
+            width: 100%;
+            height: auto;
+            position: relative;
+        }
+    }
+
+
+    .task-list{
+        opacity: 1;
+        z-index: 0;
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+}
+

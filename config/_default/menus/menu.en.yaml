@@ -1,0 +1,17 @@
+main:
+  - url: /
+    pre: book-open
+    name: Wiki
+    weight: 10
+  - url: /package
+    pre: package
+    name: Package
+    weight: 20
+  - url: /document
+    pre: book
+    name: Documentation
+    weight: 30
+  - url: /tutorials
+    pre: git-pull-request
+    name: Tutorial
+    weight: 40

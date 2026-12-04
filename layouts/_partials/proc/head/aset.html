@@ -1,0 +1,68 @@
+<!-- 
+ * main head.
+ *
+ * render critical style or script.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{- $pathers := .Store.Get "post_path" }}
+{{- $css_src := printf "script/css/head/%s.scss"  $pathers -}}
+{{- $css_des := printf "assets/css/h-%s.css"      $pathers -}}
+
+
+<!-- styles render -->
+{{- with resources.Get $css_src -}}
+
+    {{- $option := dict "outputStyle" "compressed" "targetPath" $css_des }}
+    {{- $releas := . | toCSS $option | minify | fingerprint "sha256" -}}
+    {{- $devels := . | toCSS $option -}}
+
+    {{- if hugo.IsDevelopment -}}
+
+        <style>{{- $devels.Content | safeCSS -}}</style>
+
+    {{- else -}}
+
+        <style integrity="{{ $releas.Data.Integrity }}">{{- $releas.Content | safeCSS -}}</style>
+
+    {{- end -}}
+{{- end -}}
+
+
+
+{{- $jsx_src := printf "script/jsx/head/%s.js"     $pathers -}}
+{{- $jsx_des := printf "assets/jsx/h-%s.js" $pathers -}}
+
+
+
+<!-- script render -->
+{{- with resources.Get $jsx_src -}}
+
+    {{- $render := . -}}
+  
+    {{- if hugo.IsDevelopment -}}
+
+        {{- $option := dict "minify" false "sourceMap" "external" "target" "esnext" "targetPath" $jsx_des -}}
+
+        {{- with $render | js.Build $option -}}
+            <script id="gravite-script-booter">{{- .Content | safeJS -}}</script>
+        {{- end -}}
+
+    {{- else -}}
+
+        {{- $option := dict "minify" true "sourceMap" "external" "target" "esnext" "targetPath" $jsx_des -}}
+
+        {{- with $render | js.Build $option | fingerprint  -}}
+             <script id="gravite-script-booter" integrity="{{ .Data.Integrity }}">{{- .Content | safeJS -}}</script>
+        {{- end -}}
+
+
+    {{- end -}}
+
+{{- end -}}

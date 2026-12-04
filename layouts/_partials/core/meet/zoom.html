@@ -1,0 +1,21 @@
+<!-- 
+ * part chat.
+ *
+ * render chat section for site.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{- $target :=  ""  -}}
+{{- with .Site.GetPage "/" -}}{{- $target = .Site.Home.Params.forum -}}{{- end -}}
+
+{{- if $target -}}
+	<section id="forums" class="chat main sector">
+		{{- partial "base/part/head.html" ( dict "icon" "message-square" "label" "Start Discussion" "model" "ltr" ) -}}
+    	<div id="forum-telegram" class="subside" data-title="{{ .Title }}" data-uniqe="_-K1zvYW"></div>
+	</section>
+{{- end -}}

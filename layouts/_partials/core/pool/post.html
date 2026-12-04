@@ -1,0 +1,178 @@
+
+<!-- 
+ * core pool page.
+ *
+ * render index of regular pages using default list or custom query.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage core_component
+ * 
+ * 
+ * -- PARAMETER DESCRIPTION:
+ * @params uniq   : string, create custom id for component
+ * @params name   : string, current page active title
+ * @params data   : string, using user custom query data
+ * @params icon   : string, display icon for every post list
+ * @params post   : string, filter query by spesific post slug ( post type )
+ * @params group  : string, target section list, default value is current section
+ * @params author : bolean, display author or not
+ * @params update : bolean, display update or not
+ * @params thumbs : bolean, display thumbs or not
+ * @params render : ltr | rtl , display mode left to right or right to left
+ *
+ *
+ * -- EXAMPLE OF USEd
+ *
+ *
+ * default query:
+ *
+ *  `partial "core/pool/page" .`
+ *
+ * 
+ * use data parameter:
+ *
+ *  `$list_post := .Pages `
+ *  `partial "core/pool/page" ( dict "data" $list_post )` 
+ *
+ * 
+ * use post type / post slug parameter:
+ *
+ *  `$post_slug := "post"`
+ *  `partial "core/pool/page" ( dict "post" $post_slug" )` 
+ *
+ *
+ * use spesific section name parameter:
+ *
+ *  `$sect_slug := "blog"`
+ *  `partial "core/pool/page" ( dict "group" $sect_slug )` 
+ *
+ *
+ * use spesific section name and post type / post slug parameter:
+ *
+ *  `$sect_slug := "blog"`
+ *  `$post_slug := "post"`
+ *  `partial "core/pool/page" ( dict "group" $sect_slug" dict "post" $post_slug" )` 
+ *
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+<!-- BUILD QUERY PAGE DATA -->
+
+{{- $list := "" -}}
+{{- $uniq := "" -}}
+{{- $name := "" -}}
+{{- $icon := false -}}
+{{- $user := false -}}
+{{- $feat := false -}}
+{{- $meta := false -}}
+
+{{- with .icon -}}{{- $icon = . -}}{{- end -}}
+{{- with .uniq -}}{{- $uniq = . -}}{{- end -}}
+{{- with .name -}}{{- $name = . -}}{{- end -}}
+{{- with .user -}}{{- $user = . -}}{{- end -}}
+{{- with .feat -}}{{- $feat = . -}}{{- end -}}
+{{- with .meta -}}{{- $meta = . -}}{{- end -}}
+
+
+{{- if and ( .group ) ( .post ) -}}
+
+    {{- $list =  where ( where site.RegularPages "Type" .Section ) "File.Dir" ( printf "%s/%s/" .group .post )  -}}
+
+{{- else if .post -}}
+
+    {{- $list =  where ( where site.RegularPages "Type" .Section ) "File.Dir" ( printf "%s/%s/" .Section .post )  -}}
+
+{{- else if .group -}}
+
+    {{- $list =  where site.RegularPages "Section" .group -}}
+
+{{- else if .IsPage -}}
+
+    {{- $list = page.Parent.RegularPages -}}
+
+{{- else if .IsSection -}}
+
+    {{- $list = page.RegularPages -}}
+
+
+{{- else if .data -}}
+
+    {{- $list = .data -}}
+
+{{- end -}}
+
+{{ .uniq }}
+
+
+<!-- render data -->
+{{- $view := "ltr" -}}
+{{- with .render -}}{{- $view = . -}}{{- end -}}
+
+
+{{- with $list -}}
+
+    <ul {{ with $uniq | lower | urlize -}} id="{{ . }}"{{- end }} class="core pool post {{ $view }}">
+
+        {{- range . -}}
+
+        <li class="item list-none {{ with eq .Title $name -}}active{{- end -}}">
+            <a href="{{ .RelPermalink }}" class="link" title="item list of {{ .Section }} {{ .Kind }} page" aria-label="Link to {{ .Title }} page.">
+                <article class="flex-y">
+               
+                {{- if eq $view "ltr" -}}
+                    {{- partial "inline/core/pool/page/feat.html" ( dict "ctx" . "user" $user "icon" $icon "feat" $feat "meta" $meta ) -}}
+                {{- end -}}
+
+                {{- partial "inline/core/pool/page/meta.html" ( dict "ctx" . "user" $user "icon" $icon "feat" $feat "meta" $meta ) -}}
+                
+                {{- if eq $view "rtl" -}}
+                    {{- partial "inline/core/pool/page/feat.html" ( dict "ctx" .  "user" $user "icon" $icon "feat" $feat "meta" $meta )  -}}
+                {{ end }}
+                </article>
+            </a>
+        </li>
+        {{- end -}}
+    </ul>
+
+{{- end -}}
+
+
+<!-- render feat -->
+{{- define "_partials/inline/core/pool/page/feat.html" -}}
+
+
+    <div class="feat">
+
+        {{- if ne .icon false -}}
+            {{- partial "auxe/icon" (dict "type" .icon "size" "sm" ) -}}
+        {{- end -}}
+
+        {{- with ne .feat false -}}
+            {{- partial "auxe/draw" (dict "link" . "wrat" "16" "hrat" "19" "load" "normal" ) -}}
+        {{- end -}}
+
+    </div>
+        
+{{- end -}}
+
+
+<!-- render meta -->
+{{- define "_partials/inline/core/pool/page/meta.html" -}}
+
+    <article class="meta">
+        <div class="text">{{ .ctx.Title }}</div>
+       
+        {{- with ne .user false -}}<!-- render author -->
+            {{- partial "core/user/user" . -}}
+        {{- end -}}
+
+        {{- with ne .meta false -}}<!-- render author -->
+            {{-  .ctx.Lastmod -}}<!-- render update -->
+        {{- end -}}
+    </article>
+
+{{- end -}}

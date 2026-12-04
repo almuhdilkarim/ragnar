@@ -1,0 +1,50 @@
+<!-- 
+ * hero main.
+ *
+ * render hero with main model.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<!-- banner pagetitle -->
+{{- $name := .Title -}}
+{{- $load := false -}}
+
+{{- if .IsSection -}}{{- range .RegularPages -}}
+    {{- if and ( strings.Contains .Path "/module/" ) ( eq $load false  ) -}}
+        {{- $name = .Title -}}{{- $load = true -}}
+    {{- end -}}
+{{- end -}}{{- end -}}
+
+
+{{- if .IsHome -}}
+    {{- $name = "Introductions" -}}
+{{ end }}
+
+
+<!-- banner pagethumb -->
+{{- $thumb := resources.Get "image/hero.png" -}}
+
+{{- $page := site.GetPage "/" }}{{ with $page.Resources.Get .Params.thumbs -}}
+    {{- $thumb = . -}}
+{{- end -}}
+
+
+<div class="hero pane">
+    {{- partial "auxe/draw" (dict "link" $thumb  "wrat" "16" "hrat" "4" "load" "critical" ) -}}
+    <div class="flex-y feature">
+        <div class="flex-y metabar">
+            <h1 class="title">{{- $name -}}</h1>
+        </div>
+        <div class="flex-y packbar">
+            {{- with .Site.Params.reports -}}
+                <a href="{{- . -}}" target="_blank" class="icon-list flex-y" aria-label="report">{{- partial "auxe/icon" (dict "type" "flag" "size" "xs") -}}</a>
+            {{- end -}}
+        </div>
+    </div>
+</div>

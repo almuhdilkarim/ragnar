@@ -1,0 +1,31 @@
+<!-- 
+ * page 404
+ *
+ * render terminal emulator and sound.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite
+ * @subpackage layout
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{- define "contents" -}}
+   
+    <article class="miss flex-y">
+        <div class="image">{{- partial "auxe/repo/image/missing.svg" . -}}</div>
+        <div class="texts">
+            <h1 class="main nowrap"> Hi There !</h1>
+            <div class="info flex-y"> 
+                <h1 class="icon">:(</h1>
+                <h1 class="brief">Sorry, Something is missing right now </h1>
+            </div>
+            <a href="/" class="back flex-y">
+                {{- partial "auxe/icon" "home" -}}
+                <div class="home text bold">Back to Homepage</div>
+            </a>
+        </div>
+    </article>
+   
+{{- end -}}

@@ -1,0 +1,157 @@
+<!-- 
+ * hook data page.
+ *
+ * render data for current page.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage hook
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<!-- POST DATA -->
+
+<!-- list post -->
+{{- $list_post := where (where .Site.RegularPages "Type" .Section ) "File.Dir" ( printf "%s/post/" .Section ) -}}
+{{- .Store.Set "list_post" $list_post -}}
+
+
+<!-- list work -->
+{{- $list_work := where (where .Site.RegularPages "Type" .Section ) "File.Dir" ( printf "%s/work/" .Section ) -}}
+{{- .Store.Set "list_work" $list_work -}}
+
+
+<!-- list post -->
+{{- $list_task := where (where .Site.RegularPages "Type" .Section ) "File.Dir" ( printf "%s/task/" .Section ) -}}
+{{- .Store.Set "list_task" $list_task -}}
+
+
+<!-- post data -->
+{{ .Store.Set "post_data" . }}
+{{ if .IsSection  }}
+    {{ .Store.Set "post_data" ( index $list_post 0 ) }}
+{{ end }}
+
+
+
+<!-- VIEW DATA -->
+{{- $post_kind := "miss" -}}
+{{- $post_type := "main" -}}
+
+{{- if .IsHome -}}
+    {{- $post_kind = "land" -}}
+    {{- $post_type = "land" -}}    
+    {{- .Store.Set "post_side" "view/part/desc.html" -}}
+{{ end }}
+
+{{- if .IsSection -}}
+    {{- $post_kind = "pool" -}}
+    {{- $post_type = "pool" -}}
+    {{- .Store.Set "pane_view" "view/part/pane.html" -}}
+    {{- .Store.Set "post_side" "view/part/pond.html" -}}
+{{ end }}
+
+{{- if .IsPage -}}
+    {{- $post_kind = "item" -}}
+    {{- $post_type = index ( split .Path "/" ) 2 -}}
+    {{- .Store.Set "pane_view" "view/part/pane.html" -}}
+    {{- .Store.Set "post_side" "view/part/pond.html" -}}
+{{- end -}}
+
+
+{{- if or ( eq .Kind "term" ) ( eq .Kind "taxonomy" ) -}}
+    {{- $post_kind = "item" -}}
+    {{- $post_type = "item" -}}
+    {{- .Store.Set "pane_view" "view/part/pane.html" -}}
+    {{- .Store.Set "post_side" "view/part/pond.html" -}}
+{{ end }}
+
+{{- $post_path := printf "view/page/%s" $post_type  -}}
+{{- $post_view := printf "view/page/%s" $post_type  -}}
+
+
+{{- .Store.Set "post_type" $post_type -}}
+{{- .Store.Set "post_path" $post_path -}}
+{{- .Store.Set "post_view" $post_view -}}
+
+
+<!-- PANE DATA -->
+{{- if or ( eq $post_type "post" ) ( .IsSection  ) -}}
+    {{- .Store.Set "pane_uniq" "post" -}}
+    {{- .Store.Set "pane_icon" "layers" -}}
+    {{- .Store.Set "pane_data" $list_post -}}
+    {{- .Store.Set "pane_head" ( T "module" ) -}}
+{{- end -}}
+
+{{- if eq $post_type "task" -}}
+    {{- .Store.Set "pane_uniq" "task" -}}
+    {{- .Store.Set "pane_data" $list_task -}}
+    {{- .Store.Set "pane_icon" "upload-cloud" -}}
+    {{- .Store.Set "pane_head" ( T "assignment" ) -}}
+{{- end -}}
+
+{{- if eq $post_type "work" -}}
+    {{- .Store.Set "pane_uniq" "work" -}}
+    {{- .Store.Set "pane_data" $list_work -}}
+    {{- .Store.Set "pane_head" ( T "training" ) -}}
+    {{- .Store.Set "pane_icon" "git-pull-request" -}}
+{{- end -}}
+
+
+
+
+{{- if .IsHome -}}
+
+    <!-- course info -->
+    {{- $cert := "available" -}}
+    {{- with eq .Params.certs false -}}{{ $cert = "none" }} {{- end -}}
+
+    {{ $stag := "beginer" }}
+    {{- with .Params.level -}}{{ $stag = . }}{{- end -}}
+
+
+    {{- $data := slice -}}
+    {{- $data = $data | append ( dict "icon" "bar-chart-2" "head" ( T "level" )       "info"  $stag ) -}}
+    {{- $data = $data | append ( dict "icon" "award"       "head" ( T "certificate" ) "info"  $cert ) -}}
+
+    {{- .Store.Set "stat_post" $data -}}
+
+
+    <!-- activity counter  -->
+    {{- $post := 0 -}}
+    {{- $eval := 0 -}}
+    {{- $task := 0 -}}
+    {{- $work := 0 -}}
+
+    {{- range .Site.RegularPages -}}
+
+        {{- if and ( strings.Contains .Path "/post/" ) ( eq .IsPage  true ) -}}
+            {{- $post = add $post 1 -}}
+        {{- end -}}
+
+        {{- if and ( strings.Contains .Path "/task/" ) ( eq .IsPage  true ) -}}
+            {{- $task = add $task 1 -}}
+        {{- end -}}
+
+        {{- if and ( strings.Contains .Path "/work/" ) ( eq .IsPage  true ) -}}
+            {{- $work = add $work 1 -}}
+        {{- end -}}
+
+        {{- if and ( strings.Contains .Path "/eval/" ) ( eq .IsPage  true ) -}}
+            {{- $eval = add $eval 1 -}}
+        {{- end -}}
+
+    {{- end -}}
+
+
+    {{- $data := slice -}}
+    {{- $data = $data | append ( dict "head" "total" "info" ( T "assignment" ) "data" $task ) -}}
+    {{- $data = $data | append ( dict "head" "total" "info" ( T "assesment" ) "data" $eval ) -}}
+    {{- $data = $data | append ( dict "head" "total" "info" ( T "training" ) "data" $work ) -}}
+    {{- $data = $data | append ( dict "head" "total" "info" ( T "module" ) "data" $post ) -}}
+
+    {{- .Store.Set "cont_post" $data -}}
+
+{{- end -}}

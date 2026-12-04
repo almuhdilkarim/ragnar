@@ -1,0 +1,90 @@
+/**
+ * item task.
+ *
+ * critical style for item assignment posttype.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+@import "../../core/_init.scss";
+@import "../part/wrap.scss";
+@import "../part/hero.scss";
+@import "../part/pane.scss";
+@import "../part/boot.scss";
+@import "../part/prev.scss";
+
+
+#task {
+
+    #panels #postnav {
+        
+        .icon svg{
+            color: var(--prime3-color);
+        }
+    }
+
+    .page{
+        .subhead svg {
+            color: var(--prime1-color);
+        }
+
+        .sche{
+
+            .start svg{
+                color: var(--prime2-color);
+            }
+
+            .close svg{
+                color: var(--notif-error);
+            }
+        }
+    }
+}
+
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+
+}
+
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

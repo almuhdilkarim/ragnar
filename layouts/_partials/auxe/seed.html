@@ -1,0 +1,41 @@
+<!-- 
+ * auxe seed.
+ *
+ * seed data from git or another data provider.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage auxe
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{- $link := . -}}
+{{- $data := "" -}}
+{{- $keys :=  dict "key" ( print $link (now.Format "2006-01-02")) -}}
+
+
+{{- if strings.Contains $link "https://" -}}
+
+    {{- with try ( resources.GetRemote $link $keys ) -}}
+        {{- with .Err -}}
+            {{- warnf "Use local data, fetching remote JSON: %s failed" .Err -}}
+        {{- else with .Value -}}
+            {{- $parse := .Content | transform.Unmarshal -}}
+            {{  $data = $parse }}        
+        {{- end -}}
+    {{- end -}}
+
+{{- else -}}
+
+    {{- with resources.Get $link -}}
+        {{ warnf "Use local version of data %s" . }}
+        {{- $parse := . | transform.Unmarshal -}}
+        {{  $data = $parse }}
+    {{- end -}}
+
+{{- end -}}
+
+
+{{- return $data -}}

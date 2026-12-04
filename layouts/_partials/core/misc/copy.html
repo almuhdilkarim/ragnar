@@ -1,0 +1,4 @@
+<div class="copyright flex-y">
+    {{- partialCached "core/kind/figure" (dict "data" ( site.Store.Get "site_logo" ) "view" "1/1" "mode" "normal" ) -}}
+    <p class="text xs normal gray nowrap">Copyright @ {{ .Site.Title }} {{ now.Year }}. All rights reserved.</p>
+</div>

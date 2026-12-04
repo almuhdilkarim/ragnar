@@ -1,0 +1,34 @@
+# helena parameter configuration
+
+devel:
+  name: "gravite"
+  devs: "Al Muhdil Karim"
+  link: "https://learn.yuros.org/"
+
+
+credit:
+  name: ""
+  logo: ""
+  user: ""
+
+
+author:
+  name: "Anonymous"
+  link: "https://github.com/almuhdilkarim"
+
+
+system:
+  index: "https://course.yuros.org/"
+  media: secure 
+
+
+timers:
+  post: "switch"
+  task: "toggle"
+  work: "toggle"
+  eval: "toggle"
+
+
+support:
+  report: https://academy.yuros.org/report
+  contact: https://academy.yuros.org/contact

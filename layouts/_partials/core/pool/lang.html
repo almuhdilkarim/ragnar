@@ -1,0 +1,7 @@
+<div class="core pool lang">
+    <ul class="listing">
+    {{- range $.Site.Home.AllTranslations -}}
+        <li class="item list-none"><a href="{{ .RelPermalink }}">{{- .Language.LanguageName -}}</a></li>
+    {{- end -}}
+    </ul>
+</div>

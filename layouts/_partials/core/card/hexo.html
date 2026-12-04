@@ -1,0 +1,13 @@
+{{- with . -}}
+<ul class="core card hexo">
+    {{- range . -}}
+    <li class="card list-none {{ .head | lower | replace ` ` `-` }}">
+        {{- with .icon -}}{{- partial "auxe/icon" . -}}{{- end -}}
+        <div class="meta">
+            <p class="text xs gray capital">{{ .head }}</p>
+            <h3 class="text md bold capital">{{- .text -}}</h3>
+        </div>
+    </li>
+    {{- end -}}
+</ul>
+{{- end -}}

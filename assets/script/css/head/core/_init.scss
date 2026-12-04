@@ -1,0 +1,33 @@
+/**
+ * core _init.
+ *
+ * critical core library loader stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+@import "../part/vars.scss";
+@import "../part/wrap.scss";
+
+
+@import "./view.scss";
+@import "./even.scss";
+@import "./card.scss";
+@import "./code.scss";
+@import "./icon.scss";
+@import "./tabe.scss";
+@import "./typo.scss";
+@import "./page.scss";
+@import "./misc.scss";
+@import "./kind.scss";
+@import "./pool.scss";
+@import "./user.scss";
+
+
+@import "../base/navs/mini.scss";
+@import "../base/hero/peel.scss";
+@import "../base/foot/mini.scss";

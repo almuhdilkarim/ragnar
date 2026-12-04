@@ -1,0 +1,80 @@
+<!-- 
+ * core misc link.
+ *
+ * render button or link.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage core_component
+ *
+ *
+ * -- PARAMETER DESCRIPTION:
+ * @params uniq   : string, create custom id for component
+ * @params text   : string, button text render
+ * @params icon   : string, button icon render
+ * @params link   : string, opening target link
+ * @params view   : string, display mode button or plan, default is button 
+ * @params lease  : date,   button time begin to  visible
+ * @params close  : date,   button time will end visible
+ *
+ * 
+ * show file example complete parameter:
+ *  `$uniq  := 'open-meet'`
+ *  `$text  := 'Meeting'`
+ *  `$icon  := 'message-square'`
+ *  `$link  := 'https://yuros.org'`
+ *  `$view  := 'plan'`
+ *  `$lease := '10-02-2027'`
+ *  `$close := '10-03-2027'`
+ *  `partial "core/misc/link" ( dict "uniq" $uniq "text" $text "icon" $icon "link" $link "view" $view "lease" $lease "close" $close )`
+ *
+ * 
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{- if and ( .link ) ( .text ) -}}
+
+    {{- $uniqe := "" -}}
+    {{- $icons := "" -}}
+    {{- $label := "" -}}
+    {{- $lease := "" -}}
+    {{- $close := "" -}}
+    {{- $links := "" -}}
+    {{- $timer := "" -}}
+    {{- $views := "button" -}}
+
+
+    {{- with .uniq -}}{{- $uniqe = . -}} {{- end -}} 
+    {{- with .icon -}}{{- $icons = . -}} {{- end -}} 
+    {{- with .link -}}{{- $links = . -}} {{- end -}} 
+    {{- with .text -}}{{- $label = . -}} {{- end -}} 
+    {{- with .view -}}{{- $views = . -}} {{- end -}} 
+
+
+    {{- with .lease -}} 
+        {{- $lease = ( time.AsTime . ).Unix -}}
+        {{- $timer = "timestamp" -}} 
+    {{- end -}} 
+    
+
+    {{- with .close -}} 
+        {{- $close = ( time.AsTime . ).Unix -}} 
+        {{- $timer = "timestamp" -}}
+    {{- end -}} 
+
+
+    <a {{ with $uniqe -}} id="{{- . -}}" {{- end }} href="{{- $links -}}" class="core misc link flex-y {{ $views }} {{ $timer }} {{ $uniqe -}}" {{- with $lease }} data-lease="{{- . -}}"{{- end -}}{{- with $close }} data-close="{{- . -}}"{{- end -}} data-prop="" aria-label="button for {{ $uniqe }}"></button>
+        {{- with $icons -}}
+            {{- partial "auxe/icon" (dict "type" . "size" "md" "view" "icon" ) -}}
+        {{- end -}}
+        {{- with $label -}}
+            <p class="flex-y text sm bold capital">{{- . -}}</p>
+        {{- end -}}
+    </a>
+
+{{- else -}}
+
+    <a href="{{ . }}" class="core misc link plain">{{ . }}</a>
+
+{{- end -}}

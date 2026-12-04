@@ -1,0 +1,89 @@
+<!-- 
+ * core misc buto.
+ *
+ * render button or link.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage core_component
+ *
+ *
+ * -- PARAMETER DESCRIPTION:
+ * @params uniq   : string, create custom id for component
+ * @params text   : string, button text render
+ * @params icon   : string, button icon render
+ * @params mode   : string, button model, main | round | peel
+ * @params link   : string, link button or opening target element
+ * @params lease  : date,   button time begin to  visible
+ * @params close  : date,   button time will end visible
+ * @params render : ltr | rtl , display mode left to right or right to left
+ *
+ * 
+ * show file example complete parameter:
+ *  `$uniq  := 'open-meet'`
+ *  `$text  := 'Meeting'`
+ *  `$icon  := 'message-square'`
+ *  `$link  := 'https://yuros.org'`
+ *  `$view  := 'ltr'`
+ *  `$mode  := 'peel'`
+ *  `$lease := '10-02-2027'`
+ *  `$close := '10-03-2027'`
+ *  `partial "core/misc/buto" ( dict "uniq" $uniq "text" $text "icon" $icon "link" $link "lease" $lease "close" $close "model" $mode )`
+ *
+ * 
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{- if reflect.IsMap . -}}
+
+    {{- $uniqe := "" -}}
+    {{- $icons := "" -}}
+    {{- $label := "" -}}
+    {{- $lease := "" -}}
+    {{- $close := "" -}}
+    {{- $links := "" -}}
+    {{- $timer := "" -}}
+    {{- $model := "" -}}
+
+
+    {{- with .uniq -}}{{- $uniqe = . -}} {{- end -}} 
+    {{- with .icon -}}{{- $icons = . -}} {{- end -}} 
+    {{- with .link -}}{{- $links = . -}} {{- end -}} 
+    {{- with .text -}}{{- $label = . -}} {{- end -}} 
+    {{- with .mode -}}{{- $model = . -}} {{- end -}} 
+
+    {{- with .lease -}} 
+        {{- $lease = ( time.AsTime . ).Unix -}}
+        {{- $timer = "timestamp" -}} 
+    {{- end -}} 
+    
+
+    {{- with .close -}} 
+        {{- $close = ( time.AsTime . ).Unix -}} 
+        {{- $timer = "timestamp" -}}
+    {{- end -}} 
+
+
+    <button {{ with $uniqe -}} id="{{ . }}" {{ end -}} class="core misc buto flex-y {{ $timer }} {{ $model -}}" {{ with $links -}} data-prop="{{ . | base64Encode }}" {{- end -}} {{- with $lease }} data-lease="{{- . -}}"{{- end -}}{{- with $close }} data-close="{{- . -}}"{{- end -}} aria-label="button for {{ $uniqe }}">
+        {{- with $icons -}}
+            <span class="hide">{{- partial "auxe/icon" (dict "type" "x-circle" "size" "sm" "view" "icon" ) -}}</span>
+            <span class="open">{{- partial "auxe/icon" (dict "type" . "size" "sm" "view" "icon" ) -}}</span>
+        {{- end -}}
+        {{- with $label -}}
+            <p class="flex-y text md bold capital" data-label="{{- . -}}">{{- . -}}</p>
+        {{- end -}}
+    </button>
+
+{{- else -}}
+
+    {{- $text := . -}}
+    {{- $uniq := replace ( .info | lower | replaceRE "[0-9]" "" ) " " "" -}}
+
+    <button id="{{ $uniq }}" class="button {{ $uniq -}}" aria-label="button for {{ $uniq }}">
+    {{- with $text -}}
+        <p class="flex-y text md bold capital" data-label="{{- . -}}">{{- . -}}</p>
+    {{- end -}}
+    </button>
+
+{{- end -}}

@@ -1,0 +1,12 @@
+.core.even.mini{
+    gap: 1.5rem;
+    display: flex;
+
+    .item{
+        gap: .75rem;
+        padding: .5rem 1rem ;
+        border-radius: .5rem;
+        border: var(--borde1-model);
+        background-color: var(--darks2-color);
+    }
+}

@@ -1,0 +1,24 @@
+<!-- 
+ * part dual.
+ *
+ * render card with dual model .
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+{{- with . -}}
+    <ul class="core card main">
+        {{- range . -}}
+        <li class="card flex-y">
+            {{- with .icon -}}{{- partial "auxe/icon" . -}}{{- end -}}
+            <div class="meta">
+                <div class="text xs gray info capital">{{ .head }}</div>
+                <div class="text sm main bold capital">{{ .info }}</div>
+            </div>
+        </li>
+        {{- end -}}
+    </ul>
+{{- end -}}

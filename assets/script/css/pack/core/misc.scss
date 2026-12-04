@@ -1,0 +1,58 @@
+/**
+ * part buto.
+ *
+ * deffers button stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+.core.misc.link,
+.core.misc.buto {
+
+    &:hover,
+    &.active{
+        border: 1px solid var(--prime1-color);
+        transition: all 0.25s ease;
+    }
+    
+    &:hover .text,
+    &.active .text{
+        color: var(--light1-color);
+        transition: all 0.3s ease;
+    }    
+}
+
+
+// xs: extra small
+@media only screen and (max-width: 575.98px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1536px) {
+}

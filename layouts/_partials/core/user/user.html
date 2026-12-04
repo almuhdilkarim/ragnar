@@ -1,0 +1,101 @@
+<!-- 
+ * core user user.
+ *
+ * render user card profile from current page.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage core_component
+ * 
+ * 
+ * -- PARAMETER DESCRIPTION:
+ * @params name   : string, current author name
+ * @params pict   : string, avatar picture link
+ * @params role   : string, current user role, example author, compiler, etc.
+ * @params link   : string, link for user profile page 
+ *
+ *
+ * -- EXAMPLE OF USE
+ *
+ *
+ * show user picture only example parameter:
+ *  `$avatar := '/static/user'`
+ *  `partial "core/user/user" (dict "pict" $avatar )`
+ *
+ * 
+ * show user picture and name example paramter:
+ *
+ *  `$avatar := '/static/user'`
+ *  `$author := .Page.Params.author `
+ *  `partial "core/user/user" (dict "pict" $avatar "name" $author )`
+ *
+ * 
+ * complete user information example parameter:
+ *
+ *  `$avatar := '/static/user'`
+ *  `$author := .Page.Params.author`
+ *  `$rolers := 'contributor'`
+ *  `$profil := 'https://github.com'`
+ *  `partial "core/user/user" (dict "pict" $avatar "name" $author "role" $rolers "link" $profil )`
+ *
+ *
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+<!-- CORE USER DATA -->
+{{- $avatar := "image/user.jpg" -}}
+{{- $labels := ( T "author" ) -}}
+{{- $author := "anonymous" -}}
+{{- $profil := "#anonym" -}}
+
+
+<!-- SITE USER DATA -->
+{{- with .Site.Params.author -}}
+    {{- with .name -}}{{- $author = . -}}{{- end -}}
+    {{- with .pict -}}{{- $avatar = . -}}{{- end -}}
+    {{- with .pict -}}{{- $avatar = . -}}{{- end -}}
+    {{- with .link -}}{{- $profil = . -}}{{- end -}}
+{{- end -}}
+
+
+<!-- PAGE USER DATA -->
+{{- with index ( page.Params.author ) 0 -}}
+    {{- $author = . -}}
+    {{- $profil = printf "#%s" $author -}}
+{{- end -}}
+
+
+<!-- REPO USER DATA -->
+{{- with and ( reflect.IsMap ( page.Store.Get "user_user_data" ) ) ( page.Store.Get "user_user_data" ) -}}
+    {{- with .name -}}{{- $author = . -}}{{- end -}}
+    {{- with .html_url -}}{{- $profil = . -}}{{- end -}}
+    {{- with .avatar_url -}}{{- $avatar = . -}}{{- end -}}
+{{- end -}}
+
+
+<!-- TAKE USER DATA -->
+{{- if reflect.IsMap . -}}
+    {{- with .name -}}{{- $author = . -}}{{- end -}}
+    {{- with .pict -}}{{- $avatar = . -}}{{- end -}}
+    {{- with .role -}}{{- $labels = . -}}{{- end -}}
+    {{- with .link -}}{{- $profil = . -}}{{- end -}}
+{{- end -}}
+
+
+
+<a href="{{ $profil }}" class="core user main" target="_blank" aria-label="visit {{ $author }} profile page">
+    <div class="flex-y">
+        <div class="pict">
+            {{- partial "core/kind/figure" ( dict "data" $avatar "view" "1/1" "mode" "critical" ) -}}
+        </div>
+        <div class="meta">
+            {{- with $labels -}}
+                <div class="role text gray capital xs">{{ . }}</div>
+            {{- end -}}
+            <div class="name text sm bold nowrap capital">{{- $author -}}</div>
+        </div>
+    </div>
+</a>

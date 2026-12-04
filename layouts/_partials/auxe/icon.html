@@ -1,0 +1,50 @@
+<!-- 
+ * auxe icon.
+ *
+ * render svg icon for development.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage auxe
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{- $type := "check-circle" -}}
+{{- $view := "icon" -}}
+{{- $size := "md" -}}
+
+
+
+<!-- maps source -->
+{{- if reflect.IsMap . -}}
+    {{- with .type -}}{{- $type = . | safeHTMLAttr -}}{{- end -}} <!-- type filter -->
+    {{- with .view -}}{{- $view = . | safeHTMLAttr -}}{{- end -}} <!-- mode filter -->
+    {{- with .size -}}{{- $size = . | safeHTMLAttr -}}{{- end -}} <!-- size filter -->
+{{- else -}}
+    {{- $type = ( . | safeHTMLAttr ) -}}
+{{- end -}}
+
+
+
+<!-- type source -->
+{{- $feather := printf "_partials/auxe/repo/iconia/feather/%s.svg" $type  -}}
+{{- $rozards := printf "_partials/auxe/repo/iconia/rozard/%s.svg"  $type  -}}
+{{- $branded := printf "_partials/auxe/repo/iconia/brands/%s.svg"  $type  -}}
+{{- $renders := printf "" }}
+
+
+
+<!-- type filter -->
+{{- if templates.Exists $rozards -}}
+    {{- $renders = ( printf "auxe/repo/iconia/rozards/%s.svg" $type ) -}}
+{{- else if templates.Exists $branded -}}
+    {{- $renders = ( printf "auxe/repo/iconia/brands/%s.svg" $type ) -}}
+{{- else if templates.Exists $feather -}}
+    {{- $renders = ( printf "auxe/repo/iconia/feather/%s.svg" $type ) -}}
+{{- end -}}
+
+
+
+<!-- icon renders -->
+<span class="{{ $view }} {{ $type }} flex-a {{ $size }}">{{- partial $renders -}}</span>

@@ -1,0 +1,38 @@
+<!-- 
+ * rendering canvas.
+ *
+ * render image to canvas with critical and lazy load support for content block.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage markup
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{- $title := .Title -}}
+
+{{- with $.Page.Resources.GetMatch .Destination -}}
+
+    <figure class="canvabox">
+        <canvas class="canvapic normal" data-url="{{- .RelPermalink -}}" data-rwe="16" data-rhe="9"></canvas>
+        {{- with $title }}<figcaption>{{ . }}</figcaption>{{ end -}}
+    </figure>
+
+{{- end -}}
+
+
+{{- if or (strings.Contains .Destination "http://") (strings.Contains .Destination "https://") -}}
+
+    {{- $rkeys := dict "key" ( print .Destination (now.Format "2006-01-02") ) -}}
+    {{- $image := resources.GetRemote .Destination $rkeys -}}
+
+    {{- with $image -}}
+        <figure class="canvabox">
+            <canvas class="canvapic normal" data-url="{{- .RelPermalink -}}" data-rwe="16" data-rhe="9"></canvas>
+            {{- with $title }}<figcaption>{{ . }}</figcaption>{{ end -}}
+        </figure>
+    {{- end -}}
+
+{{- end -}}

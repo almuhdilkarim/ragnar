@@ -1,0 +1,209 @@
+/**
+ * land main.
+ *
+ * critical style for home main posttype.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+@import "../../core/_init.scss";
+@import "../part/wrap.scss";
+@import "../part/hero.scss";
+@import "../part/pane.scss";
+@import "../part/boot.scss";
+@import "../part/prev.scss";
+
+
+body[data-kind="land"]{
+
+    #banners {
+        margin-bottom: var(--sector-space);
+
+        .meta .link{
+            cursor: pointer;
+            border-radius: .5em;
+            border-color: transparent;
+            background-color: orangered;
+            svg, p { 
+                color: var(--light1-color); 
+            }
+        }
+    }
+
+    .page .subhead svg {
+        color: var(--prime1-color);
+    }
+
+
+    #land-size {
+        .subside {
+            .numb{
+                flex-wrap: wrap;
+
+                .card{
+                    width: 50%;
+                    margin-block: .5lh;
+                }
+            }
+        }
+    }
+
+
+    #land-goal{
+        .subside {
+            gap: 1.5em;
+            display: grid;
+
+            .dots{
+                gap: 1em;
+                display: grid;
+                margin-left: 0;
+                grid-template-columns: auto auto;
+                
+                .card {
+                    margin-block: 0;
+                }
+            }
+
+            p.page  {
+                margin-block: 0;
+            }
+        }
+    }
+
+
+    #land-agen{
+
+        .subside {
+            a {
+                color: var(--light1-color) !important;
+                text-decoration: none;
+            }
+
+            .grays{
+                color: var(--light6-color);
+            }
+        }
+    }
+
+
+    #land-requ {
+        .subside{
+            ul, ul li {
+                margin-left: 0;
+            }
+        }
+    }
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+    body[data-kind="land"]{
+
+        #land-size {
+            .subside {
+                .numb{
+                    .card{
+                        width: 25%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+    body[data-kind="land"]{
+
+        #land-goal{
+            .subside {
+                .dots{
+                    grid-template-columns: auto auto auto auto;
+                }
+            }
+        }
+
+        #land-requ {
+            float: left;
+            width: 45%;
+        }
+
+        #land-agen {
+            float: right;
+            width: 45%;
+        }
+    }
+}
+
+
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    body[data-kind="land"]{
+        
+       
+    }
+}
+
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+    body[data-kind="land"]{
+
+        #land-main {
+            display: grid;
+            gap: var(--sector-space);
+            grid-template-columns: 65%  calc( 35% - var(--sector-space));
+        }
+
+        #land-goal{
+            .subside {
+                grid-template-columns: 50%  calc( 50% - var(--sector-space));
+
+                .dots{
+                    grid-template-columns: auto auto;
+                }
+            }
+        }
+
+        #land-requ, #land-agen  {
+            float: unset;
+            width: 100%;
+        }
+    }
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+
+    body[data-kind="land"]{
+
+        #banners{
+            margin-bottom: 0;
+        }        
+    }
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

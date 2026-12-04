@@ -1,0 +1,17 @@
+#!/bin/env bash
+
+source "./engines/_loader"
+
+if [[ $1 == "-d" ]]||[[ $1 == "--devel" ]]; then
+    gravite_devel
+fi
+
+
+if [[ $1 == "-l" ]]||[[ $1 == "--local" ]]; then
+    gravite_devel
+fi
+
+
+if [[ $1 == "-s" ]]||[[ $1 == "--seeds" ]]; then
+    gravite_apigen
+fi

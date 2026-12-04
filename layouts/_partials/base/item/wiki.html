@@ -1,0 +1,28 @@
+<!-- 
+ * item post.
+ *
+ * render model for post post type.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{ $lease := ( time.AsTime .Params.lease ).Unix }}
+{{ $close := ( time.AsTime .Params.close ).Unix }}
+
+
+<article id="papers">
+    <h1 class="title">{{ .Title }}</h1>
+    {{- if or ( $lease ) ( $close ) -}}
+        <div id="summary" class="page info">{{- .Summary -}}</div>
+        <div id="release" class="page wiki timestamp" {{ with $lease -}} data-lease="{{ . }}" {{- end }} {{ with $close -}} data-close="{{ . }}" {{- end -}}>
+            {{- .ContentWithoutSummary -}}
+        </div>
+    {{- else -}}
+        <div id="consent" class="page wiki">{{ .Content }}</div>
+    {{- end -}}
+</article>

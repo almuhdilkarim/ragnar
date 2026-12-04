@@ -1,0 +1,171 @@
+#!/bin/env bash
+## gravite apigen.
+##
+## gravite api load loader for development purpose script.
+##
+## @since 0.0.1
+##
+## @package gravite
+## @subpackage devel
+## @copyright 2025@almuhdilkarim <null@yuros.org>
+## note : its not stable yet, use with cautions
+
+
+## APIS
+
+function gravite_apisgen_prepar() {
+    mkdir -p ./assets/api/github
+}
+
+
+function gravite_apisgen_reposi() {
+    test -f ./assets/api/github/repo.json && rm ./assets/api/github/repo.json
+    curl https://api.github.com/repos/$github_upstream > ./assets/api/github/repo.json
+}
+
+
+function gravite_apisgen_releas() {
+    test -f ./assets/api/github/rels.json && rm ./assets/api/github/rels.json
+    curl https://api.github.com/repos/$github_upstream/releases > ./assets/api/github/rels.json
+}
+
+
+function gravite_apisgen_contri() {
+    test -f ./assets/api/github/cont.json && rm ./assets/api/github/cont.json
+    curl https://api.github.com/repos/$github_upstream/contributors > ./assets/api/github/cont.json
+}
+
+
+function gravite_apisgen_versio() {
+    test -f ./assets/api/github/vers.json && rm ./assets/api/github/vers.json
+    curl https://api.github.com/repos/$github_upstream/releases/latest > ./assets/api/github/vers.json
+}
+
+
+function gravite_apisgen_devels() {
+    test -f ./assets/api/github/devs.json && rm ./assets/api/github/devs.json
+    curl https://api.github.com/users/$github_publishe > ./assets/api/github/devs.json
+    echo "cat devs.json"
+    cat ./assets/api/github/devs.json
+
+}
+
+
+
+function gravite_apisgen_packer() {
+    test -f ./assets/api/github/pkgs.json && rm ./assets/api/github/pkgs.json
+    curl https://api.github.com/repos/$github_packager/contributors > ./assets/api/github/pkgs.json
+}
+
+
+function packer_apisgen() {
+    gravite_apisgen_prepar
+    gravite_apisgen_reposi
+    gravite_apisgen_releas
+    gravite_apisgen_contri
+    gravite_apisgen_versio
+    gravite_apisgen_devels
+    gravite_apisgen_packer
+}
+
+## WIKI
+
+function gravite_wikigen_takers() {
+    test -d ./temp && rm -fr ./temp
+    git clone "https://github.com/$github_upstream.wiki.git" ./temp
+}
+
+
+function gravite_wikigen_prepar() {
+    mv ./content/docs/_index.md ./content/wiki.md 
+    rm -fr ./content/docs/*
+}
+
+
+function gravite_wikigen_deploy() {
+
+    local list=$( ls ./temp/ )
+
+    for article in $list
+    do
+        local title=$(echo "$article" | sed 's/.md//g')
+        echo "---" > ./content/docs/${title,,}.md
+        echo "title : ${title,,}" >> ./content/docs/${title,,}.md
+        echo "---" >> ./content/docs/${title,,}.md
+        cat ./temp/$article >> ./content/docs/${title,,}.md
+    done
+}
+
+
+function gravite_wikigen_finish() {
+
+    mv ./content/wiki.md  ./content/docs/_index.md 
+    rm -fr ./temp
+}
+
+
+function packer_wikigen() {
+    gravite_wikigen_takers &&
+    gravite_wikigen_prepar &&
+    gravite_wikigen_deploy &&
+    gravite_wikigen_finish 
+}
+
+
+## BASE
+function packer_sitegen_configs() {
+
+    echo "title: $title"        >  hugo.yaml
+    echo "baseURL: $hosts"      >> hugo.yaml
+    echo "languageCode: $langs" >> hugo.yaml
+}
+
+
+function packer_sitegen() {
+    packer_sitegen_configs
+}
+
+
+## INIT
+function packer() {
+    packer_apisgen
+    packer_wikigen
+    packer_sitegen
+}
+
+packer
+
+
+
+
+#!/bin/env bash
+
+function packer_webcon() {
+
+    source $kurosh_path/con/app.conf
+
+    echo "title: $title"        >  $kurosh_path/con/site.yaml
+    echo "baseURL: $hosts"      >> $kurosh_path/con/site.yaml
+    echo "languageCode: $langs" >> $kurosh_path/con/site.yaml
+}
+
+
+function packer_webpub() {
+    
+    packer_webcon
+
+    local path="$(pwd)/pub"
+    test -d $path && rm -fr $path
+    cd $(pwd)/doc && hugo --destination "$path"
+    unset $path
+}
+
+
+function packer_webdev() {
+
+    packer_webcon
+
+    cd "$(pwd)/doc" && 
+    hugo server --config $kurosh_path/con/site.yaml --disableFastRender &&
+    rm  "$kurosh_path/con/site.yaml"
+}

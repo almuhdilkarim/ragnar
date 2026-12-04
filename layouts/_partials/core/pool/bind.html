@@ -1,0 +1,68 @@
+<!-- 
+ * core pool bind.
+ *
+ * render list of file from spesific directory.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage core_component
+ * 
+ * 
+ * -- PARAMETER DESCRIPTION:
+ * @params $path  : string, path of listing directory target 
+ *
+ *
+ * -- EXAMPLE OF USE
+ *
+ *
+ * show file example parameter:
+ *  `$path := '/static/source'`
+ *  `partial "core/pool/bind" $path`
+ *
+ *
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{- $files := readDir ( printf . ) -}}
+
+{{- with $files -}}
+    <ul class="core pool bind">
+    {{- range $files -}}
+
+        {{- $file := printf "/source/%s" .Name -}}
+        {{- $icon := "file" -}}
+        {{- $alow := false -}}
+
+        {{ if strings.Contains .Name ".md" }}
+            {{- $icon = "file" -}}
+            {{- $alow = true -}}
+        {{- end -}}
+        
+        {{- if strings.Contains .Name  ".pdf" -}}
+            {{- $icon = "file" -}}
+            {{- $alow = true -}}
+        {{- end -}}
+        
+        {{- if strings.Contains .Name  ".mp3" -}}
+            {{- $icon = "headphones" -}}
+            {{- $alow = true -}}
+        {{- end -}}
+
+        {{- if strings.Contains .Name  ".mp4" -}}
+            {{- $icon = "film" -}}
+            {{- $alow = true -}}
+        {{- end -}}
+
+        {{- if eq $alow true -}}
+        <li class="item">
+            <a href="{{ $file }}" class="flex-y" download>
+                {{- partial "auxe/icon" ( dict "type" $icon "size" "sm" ) -}}
+                <p class="text sm">{{ .Name }}</p>
+                {{- partial "auxe/icon" ( dict "type" "download" "size" "sm" ) -}}
+            </a>
+        </li>
+        {{- end -}}
+    {{- end -}}
+    </ul>
+{{- end -}}

@@ -1,0 +1,210 @@
+/**
+ * core wrap.
+ *
+ * critical template main transformation.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-size: 16px;
+    color: var(--light4-color);
+    background: var(--based1-color);
+    font-family: "Inter", Arial, sans-serif;
+}
+
+
+.layouter{
+
+    main{
+        margin: var(--sector-space) 0;
+    }
+    
+    .wrap {
+        margin: auto;
+        position: relative;
+        width: var(--screen-space);
+    }
+
+    #context {
+        width: 100%;
+    }
+
+    #navpage{
+        margin-top: var(--sector-space);
+
+        .auth {
+            margin-bottom: 0;
+        }
+    }
+
+    #modular {
+        margin: var(--sector-space) 0 7em;
+    }
+    
+    #page-time, #forums {
+        bottom: 0;
+        opacity: 0;
+        z-index: -1;
+        position: fixed;
+        transition: opacity 0s ease;
+    }
+
+    #langnav{
+        position: absolute;
+        right: 4.5em;
+        z-index: -2;
+        opacity: 0;
+    }
+}
+
+
+// scrollbar 
+::-webkit-scrollbar {
+    width: 4px; 
+}
+
+::-webkit-scrollbar-track {
+    background: var(--darks4-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--darks6-color);
+    border-radius: 10px; /* makes the thumb rounded */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+
+    .layouter {
+
+        header, #session{
+            z-index: 10;
+            position: fixed;
+        }
+
+
+        main{
+            margin-top: 0;
+            padding-top: 6rem;
+        }
+
+        #navpage {
+            margin-top: 2em;
+            margin-bottom: 1em;
+        }
+        
+        #session {
+            padding-right: var(--sector-space);
+            width: calc( var(--asside-space) + var(--sector-space));
+
+            .subside{
+                overflow-y: scroll;
+                min-height: calc( 100vh - var(--sector-space) - 7.25em );
+                max-height: calc( 100vh - var(--sector-space) - 7.25em );
+            }
+        }
+
+        
+        footer, #modular {
+            margin-left: auto;
+            margin-bottom: 1em;
+            width: calc(100% - var(--asside-space) - var(--sector-space) );
+        }
+
+        #modular {
+            margin-top: 0;
+        }
+    }
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+
+    .layouter {
+
+        .dividers {
+            display: grid;
+            align-items: start;
+            gap: var(--sector-space);
+            grid-template-columns: 100%;
+        }
+       
+        #context {
+           #postnav .auth.sector{
+            margin-bottom: 0;
+           } 
+        }
+
+        footer, #modular {
+            width: calc(100% - var(--asside-space) - var(--sector-space) - 1.5em );
+        }
+
+        #navpage{
+            grid-row: 1;
+            margin-top: 0;
+            grid-column: 2;
+            
+            .auth {
+                margin-bottom: var(--sector-space);
+            }
+        }
+
+        #content{
+            grid-row: 1;
+            grid-column: 1;
+        }
+    }
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

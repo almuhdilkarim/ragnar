@@ -1,0 +1,23 @@
+<!-- 
+ * main navs.
+ *
+ * render header element for helena.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ * note 
+-->
+
+{{- $exit := dict "uniq" "exit-room" "icon" "log-out" "text" "logout" "link" . -}}
+
+<header id="navbar" class="base navs mini">
+    <div class="wrap flex-y background glass1">
+        {{- partial "core/misc/bran" . -}}
+        {{- with .Site.Params.system.index -}}
+            {{- partial "core/misc/link.html" $exit -}}
+        {{ end }}
+    </div>
+</header>

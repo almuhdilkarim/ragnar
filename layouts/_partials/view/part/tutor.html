@@ -1,0 +1,24 @@
+<!-- 
+ * part auth.
+ *
+ * render author card of content.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+<!-- time update -->
+{{- $time := .Lastmod | time.Format "02/03/2006" }}
+
+<section id="author" class="base meta user">
+    <div class="flex-y">
+        <div class="tuto">{{- partial "core/user/user" . -}}</div>
+        <div class="meta ml-a">
+            <p class="text xs gray capital">{{- T "compiler" -}}</p>
+            <p class="text sm bold nowrap capital">{{- $time -}}</p>
+        </div>
+    </div>
+</section>

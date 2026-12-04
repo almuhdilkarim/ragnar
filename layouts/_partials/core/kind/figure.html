@@ -1,0 +1,101 @@
+<!-- 
+ * form image secure.
+ *
+ * more secure render images from given source.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage form_component
+ * 
+ * 
+ * -- PARAMETER DESCRIPTION:
+ * @params data   : string, link of renderin image
+ * @params mode   : string, critical level of images, value is critical | normal | lazy
+ * @params view   : string, image render ration, example 16/9, 4/3.
+ * @params text   : string, text caption for rendering image 
+ *
+ *
+ * -- EXAMPLE OF USE
+ *
+ *
+ * minimum image render example parameter:
+ *  `$link := '/static/user'`
+ *  `partial "form/image/loader" ( dict "data" $link )`
+ *
+ * 
+ * complete image render example parameter:
+ *
+ *  `$link := '/static/user'`
+ *  `$view := '16/9'`
+ *  `$mode := 'critical'`
+ *  `partial "form/image/loader" ( dict "data" $link "view" $view "mode" $mode ) `
+ *
+ *
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<!-- IMAGE DEFAULT -->
+{{- $source := "" -}}
+{{- $captio := "" -}}
+{{- $ratiox := 16 -}}
+{{- $ratioy := 9  -}}
+{{- $render := "normal" -}}
+
+
+
+<!-- IMAGE POPULATE -->
+{{- with .data -}}{{- $source = . -}}{{- end -}}
+{{- with .mode -}}{{- $render = . -}}{{- end -}}
+{{- with .text -}}{{- $captio = . -}}{{- end -}}
+{{- with .view -}}{{- $ratiox = index ( split . "/") 0 -}}{{- end -}}
+{{- with .view -}}{{- $ratioy = index ( split . "/") 1 -}}{{- end -}}
+
+
+
+
+<!-- IMAGE RESOURCES -->
+{{- with $source -}}
+
+    {{- with resources.Get . -}}
+        {{- $source = .RelPermalink -}}
+    {{- end -}}
+
+    {{- with page.Resources.Get . -}}
+        {{- $source = .RelPermalink -}}
+    {{- end -}}
+
+    {{- if or ( strings.Contains . "http://" ) ( strings.Contains . "https://" ) -}}
+        {{- $rkeys := dict "key" ( print . ( now.Format "2006-01-02" ) ) -}}
+        {{- $source = resources.GetRemote . $rkeys -}}
+    {{- end -}}
+
+    {{- if strings.Contains . "https://avatars.githubusercontent.com" -}}
+        {{ $source = . }}
+    {{- end -}}
+    
+{{- end -}}
+
+
+{{- with $source -}}
+    {{- if eq site.Params.system.media "secure" -}}
+        {{- partial "inline/core/kind/figure/secure.html" ( dict "render" $render "source" . "ratiox" $ratiox "ratioy" $ratioy "captio" $captio ) -}}
+    {{- else -}}
+        {{- partial "inline/core/kind/figure/normal.html" . -}}
+    {{- end -}}
+{{- end -}}
+
+
+{{- define "_partials/inline/core/kind/figure/secure.html" -}}
+
+    <figure class="canvabox">
+        <canvas class="canvapic {{ .render -}}" role="img" data-url="{{- .source -}}" data-ratiox="{{- .ratiox -}}" data-ratioy="{{- .ratioy -}}"></canvas>
+        {{- with .captio -}}<figcaption>{{ . }}</figcaption>{{- end -}}
+    </figure>
+
+{{- end -}}
+
+{{- define "_partials/inline/core/kind/figure/normal.html" -}}
+
+{{- end -}}

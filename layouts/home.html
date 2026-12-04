@@ -1,0 +1,18 @@
+{{- define "contents" -}}
+
+<main id="columns" class="wrap">
+    <nav id="session" class="sidebar">
+        {{- partial "view/part/boot.html" . -}}
+    </nav>
+    <div id="modular" class="dividers">
+        <div id="banners" class="posthead">
+            {{- partial "view/part/hero.html" . -}}
+            {{- partial "core/pool/lang.html" . -}}
+        </div>
+        <article id="context" class="page">
+            {{- partial "view/page/land.html" . -}}
+        </article>
+    </div>
+</main>
+
+{{- end -}}

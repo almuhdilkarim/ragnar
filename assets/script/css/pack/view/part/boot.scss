@@ -1,0 +1,109 @@
+/**
+ * part meet.
+ *
+ * deffers sylabus or course plan stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+
+body[data-side="vars"] {
+
+    
+    #session #open-vars{
+        background-color: var(--based2-color);
+    }
+
+
+    #session #open-meet{
+        background-color: var(--based1-color);
+    }
+
+
+    #side-meet{
+        position: absolute;
+        opacity: 0;
+        z-index: 0;
+    }
+
+
+    .boot .subside #side-vars{
+        position: relative;
+        opacity: 1;
+        z-index: 1;
+    }
+}
+
+
+@media only screen and (max-width: 1024px) {
+
+    body[data-mobi="meet"] {
+        max-height: 100vh;
+        overflow: hidden;
+
+        #session .boot{
+            opacity: 1;
+            width: 90%;
+            bottom: 6em;
+            z-index: 10;
+            height: 70vh;
+            position: fixed;
+            overflow: hidden;
+            max-height: 70vh;
+            border-radius: .5em;
+            background-color: var(--based3-color);
+
+            .subhead {
+                position: sticky;
+                margin-bottom: 0;
+                align-items: center;
+                border-bottom: var(--borde1-model);
+                background-color: var(--based2-color);
+
+                .icon{
+                    padding: .75em;
+                }
+            }
+
+            .subside{
+                gap: 2%;
+                width: 100%;
+                display: grid;
+                position: absolute;
+                overflow-y: scroll;
+                height: calc( 70vh - 60px );
+                grid-template-columns: 48% 48%;
+
+                .item{
+                    padding: .75em 1.5em;
+                }
+
+                a {
+                    color: var(--light1-color);
+                }   
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 576px) {
+
+    body[data-side="meet"] {
+
+        #session .boot{
+
+            .subside{
+                gap: 0%;
+                display: grid;
+                grid-template-columns: 100%;
+            }
+        }
+    }
+}
+

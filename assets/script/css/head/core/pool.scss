@@ -1,0 +1,85 @@
+/**
+ * pool main.
+ *
+ * critical content index pool main sytlesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+.core.pool {
+    .item{
+        margin-block: 1lh;
+    }
+
+} 
+
+
+.core.pool.post {
+
+    .item{
+        margin-left: .5em;
+        margin-block: 1.5lh;
+        .link {
+            width: 100%;
+            color: var(--light5-color);
+        }
+
+        svg{
+            color: var(--light2-color);
+        }
+
+        article{
+            gap: 1.5em;
+        }
+    }
+}
+
+
+.core.pool.lang {
+    position: fixed;
+    opacity: 0;
+    z-index: -2;
+}
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

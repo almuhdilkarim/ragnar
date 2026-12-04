@@ -1,0 +1,52 @@
+/*
+ * land main.
+ *
+ * deffers style for home main posttype.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+@import "../../core/_init.scss";
+@import "../part/hero.scss";
+@import "../part/wrap.scss";
+@import "../part/pane.scss";
+@import "../part/boot.scss";
+
+
+body[data-kind="land"]{
+
+    #land-goal{
+
+        .subside {
+            .dots{
+
+                li {
+                    &:nth-child(1) > .pine{
+                        background-color: var(--notife-doned);
+                    }
+                    &:nth-child(2) > .pine{
+                        background-color: var(--notife-infor);
+                    }
+                    &:nth-child(3) > .pine{
+                        background-color: var(--notife-warns);
+                    }
+                    &:nth-child(4) > .pine{
+                        background-color: var(--prime6-color);
+                    }
+                }
+            }
+        }
+    }
+
+    #land-size{
+        .subside {
+            .sums {
+                color: var(--prime3-color);
+            }
+        }
+    }
+}

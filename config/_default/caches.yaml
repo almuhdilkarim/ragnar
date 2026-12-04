@@ -1,0 +1,6 @@
+# helena cache configuration
+
+images:
+  dir: :resourceDir/image
+getresource:
+  dir: :resourceDir/datum

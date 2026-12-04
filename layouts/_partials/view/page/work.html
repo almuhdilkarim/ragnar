@@ -1,0 +1,66 @@
+
+<!-- 
+ * item work.
+ *
+ * render model for work post type.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+
+{{ $lease :=  ( time.AsTime .Params.lease ).Unix }}
+{{ $close :=  ( time.AsTime .Params.close ).Unix }}
+
+
+<article id="papers">
+    <h1 class="article-title">{{ .Title }}</h1>
+    
+    {{- if or ( $lease ) ( $close ) -}}
+
+        <div id="summary" class="page sand">
+            {{- partial "inline/view/item/work_info.html" . -}}
+        </div>
+        <div id="release" class="page sand timestamp" {{ with $lease -}} data-lease="{{ . }}" {{- end }} {{ with $close -}} data-close="{{ . }}" {{- end -}}>
+            {{- partial "core/part/rees.html" -}}
+        </div>
+
+    {{- else -}}
+
+        <div id="consent" class="page sand">
+            {{- partial "core/part/page.html" . -}}
+        </div>
+
+    {{- end -}}
+</article>
+
+
+<!-- training goal -->
+{{- define "_partials/inline/view/item/work_info.html" -}}
+
+<!-- description  -->
+    <section id="objective" class="sector">
+        <div class="subhead">
+            {{- partial "core/misc/pile" ( dict "icon" "tablet" "label" "objective"  ) -}}
+        </div>
+        <div class="subside">
+            {{ partial "core/part/desc" . }}
+        </div>
+    </section>
+
+
+    <section id="instruction" class="sector">
+        <div class="subhead">
+            {{- partial "core/misc/pile" ( dict "icon" "tag" "label" "instruction"  ) -}}
+        </div>
+        <div class="subside">
+            {{ partial "core/part/suma" . }}
+        </div>
+    </section>
+
+
+{{- end -}}

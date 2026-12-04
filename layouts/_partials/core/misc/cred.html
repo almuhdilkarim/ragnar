@@ -1,0 +1,6 @@
+{{- $apps := .Store.Get "apps_name" -}}
+{{- $link := .Store.Get "apps_link" -}}
+
+<div class="credit">
+    <p class="text xs normal nowrap" >Powered by <a class="credit text bold color-orange" target="_blank" href="{{  $link }}"> {{ $apps  }}</a></p>
+</div>

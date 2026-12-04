@@ -1,0 +1,35 @@
+<!-- 
+ * site data population.
+ *
+ * seed data from git or antoher data provider.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage hook
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+<!-- title setup -->
+{{- $title := "gravite" -}}
+{{- with site.GetPage "/" -}}{{- $title := .Title -}}{{- end -}}
+{{- .Store.Set "site_title"  $title -}}
+
+
+<!-- apps meta -->
+{{- .Store.Set "apps_name" "gravite" -}}
+{{- .Store.Set "apps_link" "https://github.com/rozard-course" -}}
+
+
+<!-- site name -->
+{{- $name := "Course" -}}
+{{- with .Site.Title -}}{{- $name = . -}}{{- end -}}
+{{ site.Store.Set "site_name" $name }}
+
+
+<!-- site logo -->
+{{- $logo := resources.Get "image/logo.png" }}
+{{- with .Site.Params.Profile.Logo -}}{{- $logo = resources.Get . -}}{{- end -}}
+{{ site.Store.Set "site_logo" $logo }}
+

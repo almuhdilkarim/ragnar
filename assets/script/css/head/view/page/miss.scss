@@ -1,0 +1,114 @@
+/**
+ * miss main.
+ *
+ * critical style for 404 main posttype.
+ *
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+@import "../part/wrap.scss";
+
+.miss {
+    gap: 3em;
+    width: 820px;
+    margin: auto;
+    grid-column: span 2;
+
+    .image{
+        width: 480px;
+    }
+
+    .texts{
+
+        .main{
+            margin: 0em;
+            font-size: 3em;
+        }
+
+        .info {
+            margin-top: 1.15em;
+            border-top: var(--borde2-model);
+            
+            h1 {
+                margin: 0;
+                display: grid;
+            }
+
+            .icon{
+                font-size: 2.25rem;
+                margin-right: .5em;
+                padding-right: .5em;
+                border-right: var(--borde2-model);
+            }
+
+            .brief {
+                font-size: .975em;
+                font-weight: normal;
+            }
+        }
+
+        .back{
+            padding: .5em;
+            margin-top: 4em;
+            border-radius: .3em;
+            justify-content: center;
+            color: var(--light1-color);
+            background-color: var(--velve1-color);
+
+            .home{
+                margin-left: .5em;
+            }
+        }
+    }
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+    .dots {
+        .subside {
+            grid-template-columns: 100%;
+        }
+    }
+
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

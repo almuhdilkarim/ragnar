@@ -1,0 +1,25 @@
+<!-- 
+ * part icov.
+ *
+ * render list with icon attribute .
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+{{- with . -}}
+    <ul class="core card icov">
+        {{- range . -}}
+        <li class="card">
+            {{- with .icon -}}{{- $list_icon := . | safeHTMLAttr -}}{{- partial "auxe/icon" $list_icon -}}{{- end -}}
+            <div class="meta">
+                <div class="text xs gray info">{{ .head }}</div>
+                <div class="text sm main">{{ .info }}</div>
+            </div>
+        </li>
+        {{- end -}}
+    </ul>
+{{- end -}}

@@ -1,0 +1,37 @@
+<!-- 
+ * part sche.
+ *
+ * render simple shedule block model.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{ $lease := ( time.AsTime page.Params.lease ).Unix }}
+{{ $close := ( time.AsTime page.Params.close ).Unix }}
+
+
+<div class="core even mini">
+    {{- with $lease -}}
+    <div class="start flex-y item">
+        {{ partial "auxe/icon" "clock" }}
+        <div class="date">
+            <p class="text xs gray">Start Date</p>
+            <p class="text sm bold">{{- . | time.Format "2 January 2006" -}}</p>
+        </div>
+    </div>
+    {{- end -}}
+    {{- with $close -}}
+    <div class="close flex-y item">
+        {{ partial "auxe/icon" "clock" }}
+        <div class="date">
+            <p class="text xs gray">Close Date</p>
+            <p class="text sm bold">{{- . | time.Format "2 January 2006" -}}</p>
+        </div>
+    </div>
+    {{- end -}}
+</div>

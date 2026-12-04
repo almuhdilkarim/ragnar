@@ -1,0 +1,52 @@
+<div class="flat">
+    <div class="panelis flex-y sector-sm">
+        <div class="title">
+            <h2 class="name text md bold upper">{{  T "session"}} {{ ( .Site.GetPage .Section ).Params.Weight }}</h2>
+            <h2 class="sect text md gray">{{ .Store.Get "pane_head" }} {{ ( .Store.Get "post_data" ).Params.stage }}</h2>
+        </div>
+        <div class="action flex-y action">
+            {{- $post := ( dict "uniq" "open-post" "icon" "book-open" "text" ( T "module" ) "size" "sm" ) -}}
+            {{- partial "core/misc/buto" $post -}}
+
+            {{- $work := ( dict "uniq" "open-work" "icon" "command" "text" ( T "exercise" ) "size" "sm" ) -}}
+            {{- partial "core/misc/buto" $work -}}
+
+            {{- $task := ( dict "uniq" "open-task" "icon" "terminal" "text" (T "assesment" )  "size" "sm" ) -}}
+            {{- partial "core/misc/buto" $task -}}
+        </div>
+    </div>
+    <div class="material">
+        <!-- post post type -->
+        <section id="pool-post" class="module list">
+            <div class="subhead">
+                {{- $title := printf "%s %s %d" ( T "module" ) ( T "session" ) ( .Site.GetPage .Section ).Weight }}
+                {{- partial "core/misc/pile" ( dict "icon" "layers" "label" $title "size" "sm" ) -}}
+            </div>
+            <div class="subside">
+                {{- partial "core/pool/post" ( dict "name" page.Title "data" ( .Store.Get "list_post" ) "icon" "book" ) -}}
+            </div>
+        </section>
+
+        <!-- post post type -->
+        <section id="pool-work" class="sandbox list">
+            <div class="subhead">
+                {{- $title = printf "%s %s %d" ( T "exercise" ) ( T "session" ) ( .Site.GetPage .Section ).Weight }}
+                {{- partial "core/misc/pile" ( dict "icon" "folder" "label" $title "size" "sm" ) -}}
+            </div>
+            <div class="subside">
+                {{- partial "core/pool/post" ( dict "name" page.Title "data" ( .Store.Get "list_work" ) "icon" "folder" ) -}}
+            </div>
+        </section>
+
+        <!-- post post type -->
+        <section id="pool-work" class="tryout list">
+            <div class="subhead">
+                {{- $title = printf "%s %s %d" ( T "assesment" ) ( T "session" ) ( .Site.GetPage .Section ).Weight }}
+                {{- partial "core/misc/pile" ( dict "icon" "folder" "label" $title  "size" "sm" ) -}}
+            </div>
+            <div class="subside">
+                {{- partial "core/pool/post" ( dict "name" page.Title "data" ( .Store.Get "list_task" ) "icon" "inbox" ) -}}
+            </div>
+        </section>
+    </div>
+</div>

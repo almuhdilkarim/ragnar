@@ -1,0 +1,272 @@
+/**
+ * part pane.
+ *
+ * critical style for module, assignment or training navigation panel stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+#panels {
+    
+    .wraper{
+        display: flex;
+        padding: 1.75em 0 1.5em 0;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    li {
+        margin-block: 0;
+    }
+}
+
+
+#postnav {
+    gap: 1.75em;
+    display: flex;
+
+    .headbox{
+        display: none;
+    }
+
+    .auth{
+        margin-bottom: 0;
+    }
+}
+
+
+#timenav {
+    width: 100%;
+    min-height: 2.7em;
+
+    .action{
+        justify-content: end;
+    }
+
+    .text {
+        display: none;
+    }
+
+    #open-read {
+        display: none;
+    }
+
+    svg{
+        color: var(--prime1-color);
+    }
+}
+
+
+#mobinav {
+    left: 0;
+    width: 100%;
+    bottom: 1em;
+    z-index: 1000;
+    position: fixed;
+
+    .action{
+        margin: auto;
+        padding: 2px 15px;
+        border-radius: .7em;
+        width: var(--screen-space);   
+        border: var(--borde1-model);
+        border: var(--borde1-model);
+        justify-content: space-between;
+        background: var(--based3-color);
+    }
+
+    button{
+        border: 0;
+        display: block;
+        padding: 8px 0;
+        background: transparent;
+        
+        .text {
+            margin-top: 3px;
+            font-size: .8em;
+        }
+
+        svg{
+            width: 1.3em;
+            height: 1.3em;
+        }
+    }
+
+
+    #mobi-meet svg {
+        color: var(--prime5-color);    
+    } 
+
+    #mobi-post svg {
+        color: var(--prime1-color);    
+    } 
+
+    #mobi-task svg {
+        color: var(--prime2-color);    
+    }
+
+    #mobi-work svg {
+        color: var(--prime3-color);    
+    }
+
+}
+
+
+// xs : extra small
+@media only screen and (min-width: 420px) {
+
+    #postnav {
+        .module {
+            gap: 1.15em;
+        }
+    }
+
+    #mobinav {
+
+        .action{
+            height: auto;
+            padding: 2px 2em;
+        }
+
+        button {
+            .text {
+                margin: 0;
+                display: flex;
+                font-size: .87em;
+            }
+
+            svg{
+                width: 1.35em;
+                height: 1.35em;
+            }
+        }
+    }
+}
+
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+    #postnav{
+
+        .headbox{
+            display:flex;
+        }
+    }
+
+    #timenav {
+
+       .text {
+            display: flex;
+        }
+    }
+
+
+    #mobinav {
+
+        .action{
+            height: 3.8em;
+        }
+
+        button {
+            display: flex;
+
+            .text {
+                font-size: .9em;
+            }
+
+            svg{
+                width: 1.4em;
+                height: 1.4em;
+            }
+        }
+    }
+}
+
+
+// md : medium
+@media only screen and (min-width: 768px) {
+
+    #postnav{
+        
+        .headbox a{
+            display: flex;
+        }
+    }
+}
+
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+  
+    #postnav{
+        .module{
+            display: flex;
+        }
+    }
+
+
+    #timenav {
+
+        #open-read {
+            display: flex;
+        }
+    }
+
+
+    #mobinav{
+        display: none;
+    }
+}
+
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+
+     #postnav{
+
+
+        .desktop {
+            display: flex;
+        }
+    }
+}
+
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+
+    #panels{
+        .wraper{
+            padding-top: 0;
+            padding-bottom: 1.5em;
+        }
+    }
+
+
+
+    #postnav{
+        .headbox a{
+            display: flex;
+        }
+    }
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

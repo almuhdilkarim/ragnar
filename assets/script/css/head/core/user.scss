@@ -1,0 +1,36 @@
+.core.user.main {
+
+   
+    .user {
+        gap: 1.1em;
+    }
+
+    .canvabox {
+        width: 2.5em;
+        height: 2.5em;
+    }
+
+    .canvases {
+        border-radius: .5rem;
+    }
+}
+
+.core.user.agen {
+
+    .canvabox {
+        width: 2.85em;
+        height: 2.85em;
+    }
+}
+
+
+.core.user.cont {
+
+    .item {
+        margin-block: 1lh;
+    }
+    .canvabox {
+        width: 2.85em;
+        height: 2.85em;
+    }
+}

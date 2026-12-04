@@ -1,0 +1,49 @@
+<!-- 
+ * core misc pile.
+ *
+ * render sub heading for box or list.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage component
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+-->
+
+
+{{- $model := "ltr" -}}
+{{- $icons := "file" -}}
+{{- $label := "navigation" -}}
+{{- $class := "core misc pile main ltr" -}}
+
+
+{{- with .icon  -}}{{- $icons = . -}}{{- end -}}
+{{- with .label -}}{{- $label = . -}}{{- end -}}
+{{- with .model -}}{{- $model = . -}}{{- end -}}
+
+
+<!--  -->
+{{- if eq .model "rtl" -}}
+    {{- $class = "core misc pile main rtl" -}}
+{{- end -}}
+
+
+{{- if eq .model "ltr-box" -}}
+    {{- $class = "core misc pile boxs ltr" -}}
+{{- end -}}
+
+
+{{- if eq .model "rtl-box" -}}
+    {{- $class = "core misc pile boxs rtl" -}}
+{{- end -}}
+
+
+<div class="{{- $class }} flex-y sector-sm">
+    {{- if or ( eq $model "ltr" ) ( eq $model "ltr-box" )  -}}
+        {{- with $icons -}}{{- partial "auxe/icon" . -}}{{- end -}}  
+    {{- end -}}
+    {{- with $label -}}<h2 class="heads upper sm">{{ . }}</h2>{{- end -}}
+    {{- if or ( eq $model "rtl" ) ( eq $model "rtl-box" ) -}}
+        {{- with $icons -}}{{- partial "auxe/icon" . -}}{{- end -}}
+    {{- end -}}
+</div>

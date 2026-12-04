@@ -1,0 +1,56 @@
+/**
+ * core wrap.
+ *
+ * deffers template main transformation.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+body[open-lang="open"] {
+
+    #open-lang{
+        z-index: 3;
+    }
+
+    #langnav{
+        position: absolute;
+        right: 4.5em;
+        z-index: 2;
+        opacity: 1;
+        margin-top: -5em;
+
+        ul{
+            border-radius: .5em;
+            margin-top: 4.15em;
+            padding: .35em 2em;
+            border: var(--borde2-model);
+            li { 
+                width: 85px;
+                list-style: none;
+                margin-block: 1em;
+            }
+        }
+    }
+}
+
+
+
+
+
+
+
+
+@media only screen and (min-width: 1360px) {
+
+    #navpage.sticky{
+        top: 6em;
+        position: sticky;
+        overflow-y: scroll;
+        max-height: calc( 100vh - 6em );
+    }
+}

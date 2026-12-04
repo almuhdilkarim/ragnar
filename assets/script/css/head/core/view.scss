@@ -1,0 +1,174 @@
+/**
+ * core view.
+ *
+ * critical basic element stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+// display
+.flex{
+    gap: 1em;
+    display: flex;
+}
+
+.flex-y {
+    gap: 1em;
+    display: flex;
+    align-items: center;
+}
+
+.flex-a {
+    gap: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.flex-x {
+    gap: 1em;
+    display: flex;
+    justify-content: center;
+}
+
+
+.hide{
+    opacity: 0;
+    z-index: -1;
+    position: absolute;
+}
+
+
+// border
+.border-yb {
+    border-bottom: var(--borde1-model);
+}
+
+.border-yt {
+    border-top: var(--borde1-model);
+}
+
+
+.border-xl {
+    border-left: var(--borde1-model);
+}
+
+.border-xr {
+    border-right: var(--borde1-model);
+}
+
+
+.ml-a {
+    margin-left: auto;
+}
+
+.mr-a {
+    margin-right: auto;
+}
+
+
+
+// list
+.list-none {
+    list-style: none;
+}
+
+
+// section
+.sector-xs {
+    margin-bottom: 1em;
+}
+
+.sector-sm {
+    margin-bottom: 1.5em;
+}
+
+.sector-md {
+    margin-bottom: 2em;
+}
+
+.sector {
+    margin-bottom: var(--sector-space);
+}
+
+
+.sected-xs {
+    padding-bottom: 1em;
+}
+
+
+.sected-sm {
+    padding-bottom: 1.5em;
+}
+
+.sected {
+    padding-bottom: var(--sector-space);
+}
+
+
+// scrollbar 
+.scroller::-webkit-scrollbar {
+  width: 10px; 
+}
+
+
+.scroller::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.scroller::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px; /* makes the thumb rounded */
+}
+
+.scroller::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+    
+}
+
+// xl : extra large
+@media only screen and (min-width: 1280px) {
+
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+}
+
+
+// 3xl: triple extra large
+@media only screen and (min-width: 1440px) {
+
+}
+
+// for wide screen
+@media only screen and (min-width: 1536px) {
+}

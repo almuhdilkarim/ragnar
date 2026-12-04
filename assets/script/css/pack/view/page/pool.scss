@@ -1,0 +1,105 @@
+/**
+ * pool main.
+ *
+ * deffers style for pool main stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package gravite-helena
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+
+@import "../../core/_init.scss";
+@import "../part/wrap.scss";
+@import "../part/pane.scss";
+@import "../part/boot.scss";
+@import "../part/prev.scss";
+
+
+
+body[data-kind="pool"] {
+
+    #timenav{
+
+        button:hover{
+            border: 1px solid var(--prime2-color);
+            transition: border 0.25s ease;
+
+            svg, .text{
+                color: var(--prime2-color);
+                transition: color 0.25s ease;
+            }
+        }
+    }
+
+    #module, #forums {
+        transition: opacity 0s ease;
+    }
+}
+
+
+body[open-chat="open"] {
+
+    #papers{
+        opacity: 0;
+        z-index: -1;
+        position: absolute;
+    }
+
+
+    #forums {
+        opacity: 1;
+        z-index: 1;
+        position: relative;
+    }
+
+
+    #open-chat{
+        border: 1px solid var(--prime4-color);
+        transition: border 0.5s ease;
+
+        svg, .text {
+            color: var(--prime4-color);
+        }
+        .text{
+            transition: border 0.5s ease;
+        }
+    }   
+}
+
+
+body[open-read="open"] {
+
+        #session {
+        opacity: 0;
+        z-index: -5;
+        position: absolute;
+        transition: opacity 0.25s ease;
+    }
+
+
+    #modular {
+        width: 100%;
+        grid-column: span 2;
+        transition: width 0.25s ease;
+    }
+
+
+    #banners, #context, #priverem, footer{
+        width: 60%;
+        margin: auto;
+        transition: width 0.5s ease;
+    }
+
+    #open-read{
+        border: 1px solid var(--prime4-color);
+
+        svg, .text {
+            color: var(--prime4-color);
+        }
+    }
+}

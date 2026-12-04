@@ -1,0 +1,82 @@
+
+
+<!-- extract user and team data -->
+{{- $stop_stat := false -}}
+{{- $team_data := slice -}}
+
+{{- with .Params.author -}}{{- range . -}}
+    
+    <!-- prepare user keys -->
+    {{- $user_keys := printf "userdata_%s" . -}}
+    {{- $user_data := page.Store.Get $user_keys -}}
+
+    <!-- provide user data -->
+    {{- if and ( eq $stop_stat false ) ( $user_data ) -}}
+        {{- page.Store.Set "hook_base_data_user" $user_data  }}{{ $stop_stat = true -}}
+    {{- end -}}
+
+    <!-- provide team data -->
+    {{- with $user_data -}}
+        {{- $team_data = $team_data | append . -}}
+    {{- end -}}
+   
+{{- end -}}{{- end -}}
+
+{{- page.Store.Set "hook_base_data_team" $team_data -}}
+
+
+
+
+{{- if .IsHome -}}
+
+    <!-- course info -->
+    {{- $cert := "available" -}}
+    {{- with eq .Params.certs false -}}{{ $cert = "none" }} {{- end -}}
+
+    {{ $stag := "beginer" }}
+    {{- with .Params.level -}}{{ $stag = . }}{{- end -}}
+
+
+    {{- $data := slice -}}
+    {{- $data = $data | append ( dict "icon" "bar-chart-2" "head" ( T "level" )       "info"  $stag ) -}}
+    {{- $data = $data | append ( dict "icon" "award"       "head" ( T "certificate" ) "info"  $cert ) -}}
+
+    {{- .Store.Set "stat_post" $data -}}
+
+
+    <!-- activity counter  -->
+    {{- $post := 0 -}}
+    {{- $eval := 0 -}}
+    {{- $task := 0 -}}
+    {{- $work := 0 -}}
+
+    {{- range .Site.RegularPages -}}
+
+        {{- if and ( strings.Contains .Path "/post/" ) ( eq .IsPage  true ) -}}
+            {{- $post = add $post 1 -}}
+        {{- end -}}
+
+        {{- if and ( strings.Contains .Path "/task/" ) ( eq .IsPage  true ) -}}
+            {{- $task = add $task 1 -}}
+        {{- end -}}
+
+        {{- if and ( strings.Contains .Path "/work/" ) ( eq .IsPage  true ) -}}
+            {{- $work = add $work 1 -}}
+        {{- end -}}
+
+        {{- if and ( strings.Contains .Path "/eval/" ) ( eq .IsPage  true ) -}}
+            {{- $eval = add $eval 1 -}}
+        {{- end -}}
+
+    {{- end -}}
+
+
+    {{- $data := slice -}}
+    {{- $data = $data | append ( dict "head" "total" "info" ( T "assignment" ) "data" $task ) -}}
+    {{- $data = $data | append ( dict "head" "total" "info" ( T "assesment" ) "data" $eval ) -}}
+    {{- $data = $data | append ( dict "head" "total" "info" ( T "training" ) "data" $work ) -}}
+    {{- $data = $data | append ( dict "head" "total" "info" ( T "module" ) "data" $post ) -}}
+
+    {{- .Store.Set "cont_post" $data -}}
+
+{{- end -}}

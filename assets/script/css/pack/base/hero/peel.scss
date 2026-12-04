@@ -1,0 +1,31 @@
+/**
+ * hero peel.
+ *
+ * deffers peel hero stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+
+.hero.peel{
+
+
+    .panel .menu li:nth-child(2) {
+
+        &:hover button{
+            border: 1px solid var(--velve1-color);
+            transition: border 0.25s ease;
+
+            svg {
+                color: var(--velve1-color);
+                transition: color 0.25s ease;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,133 @@
+/**
+ * core vars.
+ *
+ * critical themes variable of stylesheet.
+ *
+ * @since 0.0.1
+ *
+ * @package rozard-framework
+ * @subpackage styles
+ * @copyright 2025@almuhdilkarim <null@yuros.org>
+ */
+
+
+:root {
+
+    // themes variable
+    --based1-color: #13191f;
+    --based2-color: #1b2236;
+    --based3-color: #21273f;
+    --based4-color: #484063;
+
+    --prime1-color: #49aaff;
+    --prime2-color: #afff00;
+    --prime3-color: #FFBF00;
+    --prime4-color: #b886ff;
+    --prime5-color: #f6fd28;
+    --prime6-color: #ff6262;
+
+
+     // notif variable
+    --notife-norma: #1976D2;
+    --notife-warns: #ED6C02;
+    --notife-error: #F64444;
+    --notife-infor: #0288D1;
+    --notife-doned: #0CB614;
+
+
+    // contra variable
+    --darks1-color: #111322;
+    --darks2-color: #1e223c;
+    --darks3-color: #272e41;
+    --darks4-color: #2d3549;
+    --darks5-color: #1e223c;
+    --darks6-color: #828DA5;
+    
+    
+    --light1-color: #F2F3F2;
+    --light2-color: #DEDEDE;
+    --light3-color: #C9CAC9;
+    --light4-color: #B5B5B5;
+    --light5-color: #A0A1A0;
+    --light6-color: #8C8C8C;
+
+
+    // spacer variable
+    --screen-space: 90%;
+    --sector-space: 3em;
+    --asside-space: 20em;
+
+
+    // border variable
+    --borde1-model: 1px solid var(--based3-color);
+    --borde2-model: 1px solid #283c78;
+}
+
+
+// xs: extra small
+@media only screen and (min-width: 420px) {
+
+}
+
+
+// sm : small
+@media only screen and (min-width: 576px) {
+
+}
+
+// md : medium
+@media only screen and (min-width: 768px) {
+    
+    :root {
+        --sector-space: 3em;
+        --asside-space: 20em;
+    }
+}
+
+// lg : large
+@media only screen and (min-width: 1024px) {
+
+    :root {
+        --screen-space: 92%;
+        --sector-space: 3em;
+        --asside-space: 17em;
+    }
+}
+
+// xl : extra large
+@media only screen and (min-width: 1224px) {
+
+    :root {
+        --screen-space: 90%;
+    }
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1360px) {
+    :root {
+        --screen-space: 92%;
+        --asside-space: 17em;
+        --sector-space: 2.5em;
+    }
+}
+
+// 2xl: double extra large
+@media only screen and (min-width: 1440px) {
+    :root {
+        --sector-space: 3em;
+        --screen-space: 90%;
+        --asside-space: 17em;
+    }
+}
+
+
+// 3xl: double extra large
+@media only screen and (min-width: 1536px) {
+
+    :root {
+        --sector-space: 4em;
+        --screen-space: 90%;
+        --asside-space: 22em;
+    }
+}
+

@@ -1,0 +1,19 @@
+#!/bin/env bash
+## gravite server.
+##
+## gravite development server purpose script.
+##
+## @since 0.0.1
+##
+## @package gravite
+## @subpackage devel
+## @copyright 2025@almuhdilkarim <null@yuros.org>
+
+
+function gravite_devel() {
+    hugo server --config config/_default/main.yaml --port 1314 --logLevel info --disableFastRender
+}
+
+function gravite_local() {
+    hugo server --config config/_default/main.yaml --bind 0.0.0.0 --baseURL http://0.0.0.0:80 --disableFastRender
+}
